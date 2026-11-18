@@ -1,5 +1,7 @@
 # 状态
 
+2026-11-18 本地来源预检：`python src/preflight_sources.py --source-root C:/example-user/Desktop/wxt2.0 --output examples/source_identity_check.json` 退出 0，六件原冻结规格 SHA 6/6 PASS；这仅证明旧文件身份，不证明新四列 payload 或远端准入。预算/缓存范围问题已发研究负责人，等待答复；依赖它的远端步骤未启动。
+
 2026-11-18 新阶段：用户指定四列并要求尝试多 Agent 自动化。两个只读审计 Agent 分别核对旧规格/结果和新旧控制器。发现旧四列去重组不同，OC159 39 日只含 OC159/OC129，且新仓库控制器只支持合成数据。已形成 `REPLAY_CONTRACT_DRAFT.md`；未获得统一四列 payload、资源/预算预检或新批次批准收据，远端启动保持 PRELAUNCH-HOLD。旧工作区现有五日 v3 与未提交改动未触碰。
 
 2026-11-18：建立独立仓库；旧工作区只读。课程 PDF 为一页，要求持久多阶段工作流、带注释图、恢复与独立验证、真实 Git 历史及含 .git 的 ZIP。真实数据可用性与未接触评价期尚未核实，真实研究 HOLD。后续命令与结果见 `examples/demo_evidence.json` 及提交历史。

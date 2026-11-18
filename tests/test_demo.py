@@ -7,9 +7,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from core import Controller, compute, read, sha, write
 from independent_verify import verify
+from preflight_sources import inspect
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_source_preflight_rejects_missing_inputs(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(inspect(Path(d))['status'], 'HOLD')
+
     def test_gate_resume_and_identity(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
