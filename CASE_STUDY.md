@@ -17,6 +17,6 @@
 
 ## 重跑前门
 
-新 batch/root/claim 不得与旧任务或当前 OC22/54/73/75 五日 v3 冲突。先冻结规格、代码、registry、payload 正式名与 SHA、日期、宇宙、缓存/数据库口径、墙钟及费用预算；完成合成 finalizer smoke、固定股日审计/parity 和资源预检。远端保存 RUN_PID、固定日志、RUN_STATE、REMOTE_EXIT、COMPLETE 与按日身份检查点；断线只附着，不自动重启。新批次批准收据不能借用旧收据。
+新 batch/root/claim 不得与旧任务或当前 OC22/54/73/75 五日 v3 冲突。先冻结规格、代码、registry、payload 正式名与 SHA、日期、宇宙、四表直读口径、墙钟及费用预算；完成合成 finalizer smoke、固定股日直读审计/parity 和资源预检。远端保存 RUN_PID、固定日志、RUN_STATE、REMOTE_EXIT、COMPLETE 与按日身份检查点；断线只附着，不自动重启。新批次批准收据不能借用旧收据。
 
-当前状态：PRELAUNCH-HOLD。新批次身份、预算、payload 和资源预检尚未闭合；没有启动本项目的远端任务。下一步先审计四列是否能用同一接受版基础缓存/registry 跑五日与39日；不能将不同旧批次规格与门槛拼成一个未经批准的新历史裁决。
+当前状态：PRELAUNCH-HOLD。新批次身份、预算、payload 和资源预检尚未闭合；没有启动本项目的远端任务。下一步审计四列是否能在同一接受版**远端直读四表** adapter/registry 下计算；不能将不同旧批次规格与门槛拼成一个未经批准的新历史裁决。

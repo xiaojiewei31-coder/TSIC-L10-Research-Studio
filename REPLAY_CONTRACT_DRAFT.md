@@ -2,7 +2,7 @@
 
 状态：`DRAFT / PRELAUNCH-HOLD`。这是新的课程回放批次，不改写任何历史冻结规格、门槛或裁决；旧结果已知，不能称盲测或独立样本外。用户已要求尝试多 Agent 自动化，**本文件不是预算、payload 或启动批准收据**。
 
-2026-11-18 范围更新：负责人选择从 Snapshot/Order/Trade/Cancel 四表重建，而非仅复用旧温缓存。首次构建与公式投影的耗时分别记录；现有温缓存结果只能作数值 parity 基线。已提出五日最多2小时、39日最多4小时、无付费 API 的本次运行预算，等待答复。旧 OC129 四表39日墙钟94.47分钟；旧 OC159共享基础首次构建141.99分钟，这些是估算参考，不是新批承诺。
+2026-11-18 最新范围：负责人明确指定**直接查询远端 Snapshot/Order/Trade/Cancel 四表，在运行内构造共享状态与标签，不新建或读取持久行情缓存**。按股日一次取数、一次共享构造和一次标签，再批量计算四列；只保存必要的充分统计、按日检查点和脱敏审计证据。旧温缓存仅作为已有数值 parity 记录，不作为本次运行输入。旧 OC129 直读四表39日墙钟94.47分钟，OC113直读四表39日80.83分钟；新四列时长需预检实测。已提出五日最多2小时、39日最多4小时、无付费 API 的预算，等待答复。
 
 ## 公式来源身份（旧工作区只读）
 
@@ -24,8 +24,8 @@
 
 ## Agent 交接与硬门
 
-扫描 Agent → 原规格与历史成效清单；规格 Agent → 新回放卡与唯一 SHA；数据审计 Agent → 四表/共享缓存、交易日历、as-of 与宇宙收据；实现 Agent → 四列 registry、合成锚点与固定股日 parity；执行 Agent → 经批准 manifest 的唯一新 root/claim；独立验证 Agent → 五日与39日充分统计复算、行数/SHA/宇宙/严格JSON；报告 Agent → 只从已验收规格和结果生成公式 Markdown。控制器只核对持久状态、证据、预算和审批，不接受 Agent 文本声明作批准。
+扫描 Agent → 原规格与历史成效清单；规格 Agent → 新回放卡与唯一 SHA；数据审计 Agent → 远端四表字段、交易日历、as-of 与宇宙收据；实现 Agent → 四列 registry、合成锚点与固定股日 parity；执行 Agent → 经批准 manifest 的唯一新 root/claim；独立验证 Agent → 五日与39日充分统计复算、行数/SHA/宇宙/严格JSON；报告 Agent → 只从已验收规格和结果生成公式 Markdown。控制器只核对持久状态、证据、预算和审批，不接受 Agent 文本声明作批准。
 
-首选基线为旧 OC159 五日接受版缓存路径：它曾同批复算 OC129/OC113/OC67 的每日 IC/n，20 个参照单元与历史对齐。39 日 OC159 温缓存只包含 OC159/OC129；四列统一运行可行性尚未验证。新项目当前 `src/core.py` 是跨日合成演示，不能执行 TSIC 生产任务。
+旧 OC159 五日缓存批次曾同批复算 OC129/OC113/OC67 的每日 IC/n，20 个参照单元与历史对齐，可作**回归数值基线**。本次需审计并适配直读四表的接受版 adapter/runner；OC159 的旧缓存 runner 不能直接当本次生产 payload。新项目当前 `src/core.py` 是跨日合成演示，不能执行 TSIC 生产任务。
 
-预启动必须闭合：新 batch/root/claim 不存在；代码/registry/规格/manifest SHA；缓存分片与宇宙/日期；唯一批准收据与墙钟/费用上限；合成 finalizer smoke、固定股日审计及 parity；当前其他远端任务资源隔离。启动后保存 RUN_PID、固定日志、RUN_STATE、REMOTE_EXIT、COMPLETE、逐日身份检查点；失败 root 不覆盖、不断线重启。
+预启动必须闭合：新 batch/root/claim 不存在；代码/registry/规格/manifest SHA；远端四表字段与宇宙/日期；唯一批准收据与墙钟/费用上限；合成 finalizer smoke、固定股日直读审计及 parity；当前其他远端任务资源隔离。启动后保存 RUN_PID、固定日志、RUN_STATE、REMOTE_EXIT、COMPLETE、逐日身份检查点；失败 root 不覆盖、不断线重启。
