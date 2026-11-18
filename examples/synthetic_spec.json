@@ -1,0 +1,1 @@
+{"id":"SYNTHETIC_CROSS_DAY_001","synthetic_only":true,"factor":"current_mid / mean(prior_trading_day_mids) - 1","label":"same_session_mid_t_plus_10 / mid_t - 1","direction":"raw","note":"Demonstration only; not a market hypothesis or real approval."}

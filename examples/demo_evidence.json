@@ -1,0 +1,27 @@
+{
+  "kind": "synthetic_only",
+  "recovered_running_state": true,
+  "rejections": [
+    "STAGE_ORDER_HOLD",
+    "DUPLICATE_START_HOLD"
+  ],
+  "verdict": {
+    "status": "PASS",
+    "rows": 13,
+    "label_rows": 3
+  },
+  "final_stage": 5,
+  "events": [
+    "init",
+    "start:spec",
+    "complete:spec",
+    "start:approval",
+    "complete:approval",
+    "start:compute",
+    "complete:compute",
+    "start:verify",
+    "complete:verify",
+    "start:register",
+    "complete:register"
+  ]
+}
