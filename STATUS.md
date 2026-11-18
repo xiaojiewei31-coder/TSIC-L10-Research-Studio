@@ -1,5 +1,7 @@
 # 状态
 
+2026-11-18 缓存五日新 stage `/example/tsic_course_l10_stage_20261118_v1` 已建立，只上传新仓库七件代码/规格/launcher/preflight与旧来源 manifest；无市场数据复制、无业务 root 启动。五件初始 payload 本地/远端 SHA 一致；`run_cached_decomp.py self-check` exit0，8锚点与生产finalizer PASS；固定 `20251009/1/600519` 缓存 audit exit0，4740帧、OC129/OC132 parity PASS。首次远端只读资源探针因 heredoc 封装错误非零退出，已保留首错；仅修 shell 写法重验 exit0，三个拟议目标路径均不存在。正式五日 manifest SHA `7094f4318183e3f53f60c04bb8af8fcbeff726e10ee785d958d7082e42e5cc4b`，源缓存 manifest SHA `b365674cb06c7de4b88c1179207eca31d028c3ae20cc25e83dae70e9d63fbcce`，七 payload 本地身份门 `LOCAL_PASS`，远端 preflight exit0/PASS、root_absent=true；证据在忽略提交的 `runs/preflight/` 与 `examples/replay5d_*.txt`。20分钟是拟议停止上限，尚无本批人工签收；未调用 launcher。
+
 2026-11-18 最新范围：负责人取消直读四表，课程案例假设客户已有五日/39日基础缓存。本批仅只读并验证缓存身份后计算因子/IC；不查询原始四表、不重建缓存。先前四表预算提问和性能审计合同已失效，须按缓存运行另定小预算。历史范围变更记录保留，不改写为成功。
 
 2026-11-18 用户质疑旧80–94分钟外推并要求公式/向量化提速。静态性能审计发现旧 OC113 的worker累计读取占81.02%，OC129读取47.3%/核心48.3%；OC129及OC159已有NumPy归箱/向量化，不能凭猜测承诺提速。新建 `PERFORMANCE_AUDIT.md`，规定固定股日分层计时、针对热点最小改造、逐帧等值和同分片基准。尚未执行本批远端基准或报告本批预计耗时。
