@@ -9,6 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SECRET = re.compile(rb'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|(?i:password|api[_-]?key)\s*[:=]\s*["\']?[A-Za-z0-9_./+=-]{8,}')
+INTERNAL_LOCATION = re.compile(
+    rb'/home/' + rb'wxt|C:[\\/]Users[\\/]' + rb'xiaoj|'
+    + rb'(?i:jdbc:|postgres(?:ql)?://|mysql://|clickhouse://|ssh\s+[^\r\n]+@)'
+)
 
 
 def git(*args):
@@ -26,8 +30,9 @@ def check_history():
     for name in tracked:
         if Path(name).suffix.lower() in {'.npz', '.parquet', '.feather', '.db', '.sqlite'} or '.env' in Path(name).name:
             raise ValueError('PRIVATE_DATA_PATH:' + name)
-        if SECRET.search((ROOT / name).read_bytes()):
-            raise ValueError('SECRET_PATTERN:' + name)
+        data = (ROOT / name).read_bytes()
+        if SECRET.search(data) or INTERNAL_LOCATION.search(data):
+            raise ValueError('SENSITIVE_PATTERN:' + name)
     # Inspect every historical blob too, not just the current checkout.
     for record in set(git('rev-list', '--objects', '--all').decode().splitlines()):
         ident, *historical_path = record.split(' ', 1)
@@ -36,8 +41,8 @@ def check_history():
         if git('cat-file', '-t', ident).strip() != b'blob':
             continue
         data = git('cat-file', '-p', ident)
-        if SECRET.search(data):
-            raise ValueError('SECRET_IN_GIT_HISTORY:' + ident)
+        if SECRET.search(data) or INTERNAL_LOCATION.search(data):
+            raise ValueError('SENSITIVE_IN_GIT_HISTORY:' + ident)
     return tracked
 
 
