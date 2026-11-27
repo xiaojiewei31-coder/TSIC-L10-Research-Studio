@@ -6,7 +6,7 @@
 |---|---|---|
 | 公司、客户、金融产品、使用与质量 | README、PRODUCT_BRIEF.md | 已写；客户是研究负责人，产品是 Factor Dossier |
 | Agent 团队与带注释工作流 | TEAM_WORKFLOW.md、prompts/roles.md | 已写；研究判断、控制规则和确定性计算分离 |
-| 原型代码、配置、可分享输入输出 | src/、config/、examples/ | 离线合成档案可运行；五日缓存模块与控制门存在 |
+| 原型代码、技能、配置、可分享输入输出 | src/、skills/、config/、examples/ | 离线合成档案可运行；五日缓存模块与控制门存在 |
 | 验证、更新与恢复证据 | tests/、examples/、FIVE_DAY_ACCEPTANCE.md、STATUS.md、Git 日志 | 6 项测试；五日 40/40、独立复算；中断/重复启动合成断言 |
 | README 身份、贡献、依赖、命令、导航、URL（如有） | README.md | 学号已填；姓名待本人填写；无仓库 URL 如实标注 |
 | 有意义的真实提交和完整 `.git/` | Git 日志及提交 ZIP | 打包前再次核对 |

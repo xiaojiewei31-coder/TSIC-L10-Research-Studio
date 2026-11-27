@@ -35,7 +35,7 @@ python src/product_demo.py
 | [CASE_STUDY.md](CASE_STUDY.md) | 四因子机制演进与历史边界 |
 | [REPLAY_CONTRACT_DRAFT.md](REPLAY_CONTRACT_DRAFT.md) | 冻结来源、缓存身份和业务停止门 |
 | [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md) | 新五日回放终态与独立复算结论 |
-| `src/`、`tests/`、`prompts/`、`config/`、`examples/` | 原型代码、测试、Agent 指令、配置、可分享输入输出 |
+| `src/`、`tests/`、`prompts/`、`skills/`、`config/`、`examples/` | 原型代码、测试、Agent 指令与可复用技能、配置、可分享输入输出 |
 | `SOURCE_PROVENANCE.md`、`TASK.md`、`STATUS.md`、`HANDOFF.md` | 选择性移植、阶段合同、真实证据与跨轮状态 |
 
 ## 使用与限制
