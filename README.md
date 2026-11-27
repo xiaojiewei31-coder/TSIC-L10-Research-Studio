@@ -21,9 +21,10 @@ TSIC-L10 Research Studio 是一个演示用的 AI 原生量化研究服务。客
 python -m unittest discover -s tests -v
 python src/demo.py
 python src/product_demo.py
+python src/closed_loop_demo.py
 ```
 
-`product_demo.py` 生成一份明确标为 **SYNTHETIC** 的因子档案，展示“冻结输入 → 独立校验 → Markdown 产品”的交付形态。`src/demo.py` 是早期控制器的中断恢复和越级拒绝演示，保留真实开发历史。真实五日的原始充分统计和远端状态在本机 `runs/`（Git 忽略），提交包只含脱敏摘要与程序，不含市场记录或凭据。
+`product_demo.py` 生成五日 **SYNTHETIC** 因子档案；`closed_loop_demo.py` 继续展示五日去重、模拟负责人批准、39 个合成日评价、独立复算和最终报告，产物为 `examples/SYNTHETIC_39D_FACTOR_REPORT.md`。`src/demo.py` 是早期控制器的中断恢复和越级拒绝演示。真实五日的原始充分统计和远端状态在本机 `runs/`（Git 忽略），提交包只含脱敏摘要与程序，不含市场记录或凭据。模拟批准不等于真实研究负责人的 39 日授权。
 
 ## 文件导航
 

@@ -1,5 +1,7 @@
 # 状态
 
+2026-11-27 课程闭环增强：提交副本新增完全离线的合成五日→模拟负责人批准→39 个合成日→独立复算→最终 Markdown 报告演示。`python -m unittest discover -s tests -q` 8 项 PASS；`python src/closed_loop_demo.py` 输出 `SYNTHETIC_CLOSED_LOOP_PASS`。该演示不代表真实客户批准或真实 39 日运行；真实课程案例仍停在 39 日审批门。
+
 2026-11-27 提交身份补全：用户提供姓名 `wei xintong`，已更新 README 和课程核对说明；此前“待填写”记录保留为真实历史。仅修改身份与说明，不改变五日结果或39日审批状态。更新后重新运行离线测试、Git/敏感内容检查与完整 ZIP 打包。
 
 2026-11-27 课程提交整理：按新版 `FinalProject.pdf` 改写 README、公司产品简介、作业逐条说明与核对表；姓名待本人填写，学号由用户确认为23300660020。新增 `src/product_demo.py` 与可分享合成输入/档案，明确 SYNTHETIC，不复制市场数据。新增 `src/build_submission_zip.py`，将检查 Git 干净/非浅克隆、跟踪文件与历史 blob 的秘密模式、私有数据扩展名、ZIP 内完整 `.git/` 与 CRC。最终测试、Git/ZIP 验证结果在打包命令输出中记录；39日真实运行仍未批准。
