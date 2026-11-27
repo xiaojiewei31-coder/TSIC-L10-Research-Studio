@@ -1,5 +1,7 @@
 # 状态
 
+2026-11-27 课程提交整理：按新版 `FinalProject.pdf` 改写 README、公司产品简介、作业逐条说明与核对表；姓名待本人填写，学号由用户确认为23300660020。新增 `src/product_demo.py` 与可分享合成输入/档案，明确 SYNTHETIC，不复制市场数据。新增 `src/build_submission_zip.py`，将检查 Git 干净/非浅克隆、跟踪文件与历史 blob 的秘密模式、私有数据扩展名、ZIP 内完整 `.git/` 与 CRC。最终测试、Git/ZIP 验证结果在打包命令输出中记录；39日真实运行仍未批准。
+
 2026-11-18 五日终态与验收：固定 root 单次状态为 COMPLETE/PASS、40/40、5/5、0错、REMOTE_EXIT=0、COMPLETE存在，墙钟[aggregate-redacted]秒；无第二次 launcher。`scp` 白名单抓回 exit0：40分片、5日统计、6结果及状态/批准/manifest。`python src/verify_five.py runs/five_day_terminal runs/preflight/source_cache_manifest.json C:/example-user/Desktop/wxt2.0` exit0，独立复算 PASS：35条日IC、18对相关、20个历史参照单元 parity。OC159 对 OC129 rho=[aggregate-redacted]，生产与独立去重均判 `enter_39d=false`。正式摘要见 `FIVE_DAY_ACCEPTANCE.md`。原始数据/充分统计不提交；39日仍在候选冻结与新预算门前。
 
 2026-11-18 五日缓存课程回放唯一启动：负责人在本聊天批准 manifest SHA `7094f4318183e3f53f60c04bb8af8fcbeff726e10ee785d958d7082e42e5cc4b`、20分钟上限、无付费 API。批准收据 SHA `77331b5a5758cd837ea6ea6888baf5e22dac09c6af2e67da3cdc332e88b844bd`，上传后远端 SHA 一致；远端最后只读 preflight exit0/PASS，root_absent=true；本地 `claim_once` 只写一次 launch intent。唯一 `launch_five.sh` 调用 exit0，返回 PID `55268`、新 root `/example/tsic_course_l10_five_20261118_v1`、claim `tsic-course-l10-five-20261118-v1`。首次只读身份快照 exit0：CLAIM/PID/进程命令匹配，RUN_STATE `RUNNING`、0/40、0错；REMOTE_EXIT 待产生，COMPLETE 缺失。原始本地收据、manifest、远端快照保存在未提交的 `runs/preflight/`，项目内摘要与 Git 记录保留。启动阶段停止：未轮询、不重复 launcher、不自动进入39日；下阶段须单次状态/终态抓回与独立复算。

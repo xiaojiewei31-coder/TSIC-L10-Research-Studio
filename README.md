@@ -1,18 +1,45 @@
-# 跨日高频时序因子：长期多 Agent 工作流
+# TSIC-L10 Research Studio
 
-> **课程方向修订（2026-11-18）**：新版 FinalProject.pdf 要求 AI 原生公司原型。本仓库将改为 TSIC-L10 因子研究服务，以旧 OC67→OC113→OC129→OC159 机制演进作为固定流程回放案例，并尝试用新 root/claim 真实重跑。当前跨日合成原型仅为早期开发历史；最新案例合同见 `CASE_STUDY.md`。新版 ZIP 名为 `studentID-aic.zip`；旧 `待填写学号-final-project.zip` 已过时。
+**AI Coding in Finance · Fall 2026 Final Project**
 
-作者姓名/学号：**待研究负责人填写**。仓库 URL：**尚未创建或提供**。本人贡献：本仓库的来源盘点、跨日研究 SOP、工作流设计、本地控制器和合成演示；真实市场结果均不属于本项目新证据。
+- 学号：**23300660020**
+- 姓名：**待本人填写**（本仓库不能从可信材料确认姓名）
+- GitHub 仓库 URL：**暂无；本地 Git 历史完整收录在提交 ZIP 中**
+- 本人贡献：研究主题和案例因子选择、研究负责人审批与产品边界；本仓库的工作流设计、代码、验证与文档由本人协同 Codex Agent 完成。交卷前请本人核对这句话并补姓名。
 
-任务是让研究负责人分批提出跨交易日高频因子，事前冻结可见性和日期，通过确定性计算、独立复算与人工门长期管理研究。当前仅提供离线可复现课程演示；真实研究在数据日期与预算批准门 HOLD。
+## 公司、客户与产品
 
-文件导航：`DESIGN.md` 为带注释图与角色/恢复设计；`SOP.md` 为新研究规则；`SOURCE_PROVENANCE.md` 为旧源码清单；`AGENTS.md`、`TASK.md`、`STATUS.md`、`HANDOFF.md` 为协作状态；`src/` 为本地控制器、计算、验证；`prompts/` 为角色指令；`examples/` 为合成输入输出及演示证据；`tests/` 为离线测试。
+TSIC-L10 Research Studio 是一个演示用的 AI 原生量化研究服务。客户是有十档盘口与事件基础缓存的研究负责人。客户给出研究问题和数据权限；Agent 团队扫描旧研究、提出机制、登记冻结规格，程序计算五日 IC/DQ 与共同样本去重，负责人冻结最终候选后评价 39 日，独立程序复算，最后交付可追溯的因子公式 Markdown 档案。客户据此决定是否继续研究；IC 不等于收益、独立 alpha 或生产可用。
 
-依赖 Python 3.10+ 标准库。Windows PowerShell 演示：
+本次固定案例是 **OC67 → OC113 → OC129 → OC159** 的旧库存受击机制演进。旧日期和结果已经接触，本次运行是工作流回放，不声称新样本外发现。2026-11-18 使用**已有缓存**的新五日 root 已真实完成并由本地独立程序复算通过；OC159 与 OC129 在共同样本上高度相关，按冻结去重门未进入 39 日。新的 39 日运行尚未获候选批准，历史 39 日结果只作案例背景。详见 [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md)。
+
+## 快速演示
+
+依赖：Python 3.10+ 标准库。离线命令不会访问数据库、远端或私有市场数据：
 
 ```powershell
 python -m unittest discover -s tests -v
 python src/demo.py
+python src/product_demo.py
 ```
 
-演示会在临时目录建立新状态，不接入市场数据或远端。模拟批准收据标记 `synthetic_only=true`，真实控制器不得接受。Git 历史随提交保留；课程 ZIP 应包含本项目完整 `.git/`。旧窗口已接触，不能称独立样本外。
+`product_demo.py` 生成一份明确标为 **SYNTHETIC** 的因子档案，展示“冻结输入 → 独立校验 → Markdown 产品”的交付形态。`src/demo.py` 是早期控制器的中断恢复和越级拒绝演示，保留真实开发历史。真实五日的原始充分统计和远端状态在本机 `runs/`（Git 忽略），提交包只含脱敏摘要与程序，不含市场记录或凭据。
+
+## 文件导航
+
+| 文件 | 用途 |
+|---|---|
+| [FINAL_PROJECT_GUIDE.md](FINAL_PROJECT_GUIDE.md) | 逐条解释新版作业要求与本产品的对应逻辑 |
+| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | 公司、客户、产品、质量与使用场景 |
+| [TEAM_WORKFLOW.md](TEAM_WORKFLOW.md) | 带注释团队工作流图、角色权限和交接 |
+| [CASE_STUDY.md](CASE_STUDY.md) | 四因子机制演进与历史边界 |
+| [REPLAY_CONTRACT_DRAFT.md](REPLAY_CONTRACT_DRAFT.md) | 冻结来源、缓存身份和业务停止门 |
+| [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md) | 新五日回放终态与独立复算结论 |
+| `src/`、`tests/`、`prompts/`、`config/`、`examples/` | 原型代码、测试、Agent 指令、配置、可分享输入输出 |
+| `SOURCE_PROVENANCE.md`、`TASK.md`、`STATUS.md`、`HANDOFF.md` | 选择性移植、阶段合同、真实证据与跨轮状态 |
+
+## 使用与限制
+
+生产回放入口需要研究负责人签收的 manifest SHA、唯一新 root/claim 和缓存来源 SHA；`src/replay_preflight.py` 是本地身份门，`src/replay5d/` 是选择性移植并加固的五日计算模块，`src/verify_five.py` 独立复算充分统计。真实远端启动不是离线演示命令的一部分。控制器无法单靠 JSON 中的 `human` 字样认证人的身份；实际批准由本聊天中的研究负责人决定并绑定收据。聊天关闭后的主动消息投递尚未实现。
+
+提交包 `23300660020-aic.zip` 是**现有本地项目文件夹**的完整压缩，包含隐藏 `.git/` 和真实非浅克隆历史；打包前运行测试、敏感内容扫描与 ZIP CRC 检查。仓库 URL 仅在实际创建后填写。

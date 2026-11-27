@@ -1,15 +1,15 @@
-# Final Project 核对（2026-11-18）
+# Final Project 提交核对（2026-11-27）
 
-| 课程要求 | 本项目证据 | 状态 |
+权威题目为 `C:\example-user\Downloads\FinalProject.pdf` 的 **Build Your Own AI-Native Company**。逐条解释见 `FINAL_PROJECT_GUIDE.md`。
+
+| 项目 | 位置 | 当前证据 |
 |---|---|---|
-| 重要且持续的金融任务、使用者、输入、截止 | README、DESIGN、SOP | 已写 |
-| 多阶段依赖、角色权限、带注释图 | DESIGN、prompts | 已写 |
-| 持久状态、恢复、重复启动拒绝 | src/core.py、examples/demo_evidence.json | 合成演示通过 |
-| 独立验证、人工门、有限修订 | src/independent_verify.py、tests、SOP | 合成演示通过；真实门未批准 |
-| 时间/成本上限、版本和回滚 | config/policy.json、DESIGN | 设计合同；外部进程硬限额尚未连接 |
-| 可分享输入输出、运行指南 | examples、README | 已写 |
-| 真实完整 Git 提交历史 | 本仓库 .git，两个开发提交及最终检查提交 | 已写 |
-| 作者姓名与学号、最终课程包名 | README 占位；待负责人提供学号 | 待填写 |
-| 未接触评价期与真实运行 | 数据可用性尚未核实 | HOLD |
+| 公司、客户、金融产品、使用与质量 | README、PRODUCT_BRIEF.md | 已写；客户是研究负责人，产品是 Factor Dossier |
+| Agent 团队与带注释工作流 | TEAM_WORKFLOW.md、prompts/roles.md | 已写；研究判断、控制规则和确定性计算分离 |
+| 原型代码、配置、可分享输入输出 | src/、config/、examples/ | 离线合成档案可运行；五日缓存模块与控制门存在 |
+| 验证、更新与恢复证据 | tests/、examples/、FIVE_DAY_ACCEPTANCE.md、STATUS.md、Git 日志 | 6 项测试；五日 40/40、独立复算；中断/重复启动合成断言 |
+| README 身份、贡献、依赖、命令、导航、URL（如有） | README.md | 学号已填；姓名待本人填写；无仓库 URL 如实标注 |
+| 有意义的真实提交和完整 `.git/` | Git 日志及提交 ZIP | 打包前再次核对 |
+| ZIP 名称及无私密资料 | `23300660020-aic.zip` | 打包前扫描全部跟踪文件、Git 历史与 ZIP CRC |
 
-旧项目验收证据只在 SOURCE_PROVENANCE 中作为来源引用；本项目没有真实市场研究结果。当前控制器只用于合成演示，远端接口、真实身份认证与市场适配尚未接入，因此真实批次不能由此控制器启动。
+限制：新39日阶段仍需研究负责人冻结最终候选和批准；旧39日结果仅是历史。聊天关闭后的主动推送、真正签名身份认证和未接触的样本外评价尚未实现，不能称生产能力。
