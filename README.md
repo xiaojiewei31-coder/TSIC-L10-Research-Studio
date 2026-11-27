@@ -32,6 +32,7 @@ python src/product_demo.py
 | [FINAL_PROJECT_GUIDE.md](FINAL_PROJECT_GUIDE.md) | 逐条解释新版作业要求与本产品的对应逻辑 |
 | [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | 公司、客户、产品、质量与使用场景 |
 | [TEAM_WORKFLOW.md](TEAM_WORKFLOW.md) | 带注释团队工作流图、角色权限和交接 |
+| [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md) | 五分钟课堂展示提纲、演示命令与常见提问 |
 | [CASE_STUDY.md](CASE_STUDY.md) | 四因子机制演进与历史边界 |
 | [REPLAY_CONTRACT_DRAFT.md](REPLAY_CONTRACT_DRAFT.md) | 冻结来源、缓存身份和业务停止门 |
 | [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md) | 新五日回放终态与独立复算结论 |
