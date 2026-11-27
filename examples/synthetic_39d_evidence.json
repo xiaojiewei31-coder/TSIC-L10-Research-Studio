@@ -1,0 +1,205 @@
+{
+  "kind": "SYNTHETIC_ONLY",
+  "spec_sha256": "7a0e29bef77339958baabef656e913511de923c6d108fda810b373c3cd9d62b8",
+  "factor_id": "SYNTHETIC_BOOK_PRESSURE_V1",
+  "five_day_ic": [
+    {
+      "date": "SYN_DAY_01",
+      "ic": 0.997523394325835
+    },
+    {
+      "date": "SYN_DAY_02",
+      "ic": 0.9895764282430867
+    },
+    {
+      "date": "SYN_DAY_03",
+      "ic": 0.9809724117777998
+    },
+    {
+      "date": "SYN_DAY_04",
+      "ic": 0.9841232948759147
+    },
+    {
+      "date": "SYN_DAY_05",
+      "ic": 0.9872673851728522
+    }
+  ],
+  "five_day_mean_ic": 0.9878925828790976,
+  "five_day_reference_rho": 0.0,
+  "dedup_decision": "PASS",
+  "approval_39d": "SIMULATED_ONLY",
+  "evaluation_ic": [
+    {
+      "date": "SYN_EVAL_01",
+      "ic": 0.9486832980505138
+    },
+    {
+      "date": "SYN_EVAL_02",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_03",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_04",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_05",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_06",
+      "ic": 0.9486832980505138
+    },
+    {
+      "date": "SYN_EVAL_07",
+      "ic": -0.8660254037844386
+    },
+    {
+      "date": "SYN_EVAL_08",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_09",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_10",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_11",
+      "ic": 0.9486832980505138
+    },
+    {
+      "date": "SYN_EVAL_12",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_13",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_14",
+      "ic": -0.9449111825230679
+    },
+    {
+      "date": "SYN_EVAL_15",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_16",
+      "ic": 0.9486832980505138
+    },
+    {
+      "date": "SYN_EVAL_17",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_18",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_19",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_20",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_21",
+      "ic": -0.894427190999916
+    },
+    {
+      "date": "SYN_EVAL_22",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_23",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_24",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_25",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_26",
+      "ic": 0.9486832980505138
+    },
+    {
+      "date": "SYN_EVAL_27",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_28",
+      "ic": -0.9449111825230679
+    },
+    {
+      "date": "SYN_EVAL_29",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_30",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_31",
+      "ic": 0.9486832980505138
+    },
+    {
+      "date": "SYN_EVAL_32",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_33",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_34",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_35",
+      "ic": -0.8660254037844386
+    },
+    {
+      "date": "SYN_EVAL_36",
+      "ic": 0.9486832980505138
+    },
+    {
+      "date": "SYN_EVAL_37",
+      "ic": 0.970725343394151
+    },
+    {
+      "date": "SYN_EVAL_38",
+      "ic": 0.9449111825230682
+    },
+    {
+      "date": "SYN_EVAL_39",
+      "ic": 0.9449111825230682
+    }
+  ],
+  "evaluation_mean_ic": 0.717247916466297,
+  "independent_verification": {
+    "status": "PASS",
+    "five_days": 5,
+    "evaluation_days": 39,
+    "method": "statistics.correlation independent of production Pearson formula"
+  },
+  "events": [
+    "freeze_spec",
+    "five_day_compute",
+    "five_day_dedup",
+    "simulated_owner_approval",
+    "39_day_compute",
+    "independent_verification",
+    "report_registration"
+  ]
+}

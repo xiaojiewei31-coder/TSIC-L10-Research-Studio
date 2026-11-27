@@ -3,6 +3,16 @@
   "factor_id": "SYNTHETIC_BOOK_PRESSURE_V1",
   "question": "当前可见买卖压力与后续合成 s10 是否同向？",
   "formula": "(visible_buy_qty - visible_sell_qty) / (visible_buy_qty + visible_sell_qty)",
+  "demo_approval_39d": {
+    "synthetic_only": true,
+    "approved_factor_id": "SYNTHETIC_BOOK_PRESSURE_V1",
+    "scope": "offline-39-day-demonstration"
+  },
+  "evaluation_generator": {
+    "synthetic_only": true,
+    "day_count": 39,
+    "rule": "fixed-five-point-deterministic-v1"
+  },
   "days": [
     {
       "date": "SYN_DAY_01",

@@ -5,7 +5,7 @@
 - 因子 ID：`SYNTHETIC_BOOK_PRESSURE_V1`
 - 问题：当前可见买卖压力与后续合成 s10 是否同向？
 - 冻结演示公式：`(visible_buy_qty - visible_sell_qty) / (visible_buy_qty + visible_sell_qty)`
-- 合成输入 SHA256：`8a7e93b63735d56b1477cd9da24b1514a75f4d013fed38933b74a2ac13f4a407`
+- 合成输入 SHA256：`7a0e29bef77339958baabef656e913511de923c6d108fda810b373c3cd9d62b8`
 - 数据可见性：演示值已事先写入输入；生产需另审 Snapshot/事件 as-of。
 - s10：演示列；生产标签必须由固定基础有效快照序列构造。
 
