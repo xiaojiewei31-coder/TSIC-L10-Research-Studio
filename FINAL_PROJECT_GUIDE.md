@@ -10,7 +10,7 @@
 | 区分 Agent 判断、控制器规则与确定性计算 | Agent 提议机制；控制器锁阶段/SHA/单次启动；Python 算标签、IC/DQ/相关并独立复算 | `src/replay_preflight.py`、`src/replay5d/`、`src/verify_five.py`；JSON 自称 human 不能认证 |
 | 长期可重复并改进 | 每批冻结 manifest、唯一 root/claim、持久状态、按日统计、中断附着与版本回滚 | `REPLAY_CONTRACT_DRAFT.md`、`TASK.md`/`STATUS.md`；后台关聊主动通知尚缺 |
 | 提交原型代码、skills/prompts、配置、输入输出与验证/更新/恢复证据 | 本地离线演示与实际五日缓存回放分开；测试覆盖身份错、越级和重复启动 | `src/`、`tests/`、`prompts/`、`config/`、`examples/`、`FIVE_DAY_ACCEPTANCE.md` |
-| 根 README 身份、贡献、仓库 URL（如有）、安装运行与导航 | 已写学号、姓名占位、无 GitHub URL 的真实状态、命令和文件表 | 姓名仍须本人填写；不编造远端仓库 |
+| 根 README 身份、贡献、仓库 URL（如有）、安装运行与导航 | 已写本人提供的学号与姓名、无 GitHub URL 的真实状态、命令和文件表 | 不编造远端仓库 |
 | 有意义的真实提交与完整 `.git/` | 从跨日原型到 TSIC 改题、代码加固、五日启动/验收均有真实提交 | `git log`；不补造旧项目历史 |
 | 单个 `studentID-aic.zip`，含全部隐藏 Git 历史，无秘密/私有数据 | `23300660020-aic.zip`，从现有文件夹压缩；扫描后 CRC 验证 | 不使用 Download ZIP 或 `git archive`；`runs/` 私有充分统计排除 |
 

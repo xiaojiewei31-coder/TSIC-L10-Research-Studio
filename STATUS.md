@@ -1,5 +1,7 @@
 # 状态
 
+2026-11-27 提交身份补全：用户提供姓名 `wei xintong`，已更新 README 和课程核对说明；此前“待填写”记录保留为真实历史。仅修改身份与说明，不改变五日结果或39日审批状态。更新后重新运行离线测试、Git/敏感内容检查与完整 ZIP 打包。
+
 2026-11-27 课程提交整理：按新版 `FinalProject.pdf` 改写 README、公司产品简介、作业逐条说明与核对表；姓名待本人填写，学号由用户确认为23300660020。新增 `src/product_demo.py` 与可分享合成输入/档案，明确 SYNTHETIC，不复制市场数据。新增 `src/build_submission_zip.py`，将检查 Git 干净/非浅克隆、跟踪文件与历史 blob 的秘密模式、私有数据扩展名、ZIP 内完整 `.git/` 与 CRC。最终测试、Git/ZIP 验证结果在打包命令输出中记录；39日真实运行仍未批准。
 
 2026-11-18 五日终态与验收：固定 root 单次状态为 COMPLETE/PASS、40/40、5/5、0错、REMOTE_EXIT=0、COMPLETE存在，墙钟[aggregate-redacted]秒；无第二次 launcher。`scp` 白名单抓回 exit0：40分片、5日统计、6结果及状态/批准/manifest。`python src/verify_five.py runs/five_day_terminal runs/preflight/source_cache_manifest.json C:/example-user/Desktop/wxt2.0` exit0，独立复算 PASS：35条日IC、18对相关、20个历史参照单元 parity。OC159 对 OC129 rho=[aggregate-redacted]，生产与独立去重均判 `enter_39d=false`。正式摘要见 `FIVE_DAY_ACCEPTANCE.md`。原始数据/充分统计不提交；39日仍在候选冻结与新预算门前。
