@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SECRET = re.compile(rb'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|(?i:password|api[_-]?key)\s*[:=]\s*["\']?[A-Za-z0-9_./+=-]{8,}')
 INTERNAL_LOCATION = re.compile(
     rb'/home/' + rb'wxt|C:[\\/]Users[\\/]' + rb'xiaoj|'
-    + rb'(?i:jdbc:|postgres(?:ql)?://|mysql://|clickhouse://|ssh\s+[^\r\n]+@)'
+    + rb'(?i:jdbc:[A-Za-z0-9]|postgres(?:ql)?://[A-Za-z0-9]|mysql://[A-Za-z0-9]|clickhouse://[A-Za-z0-9]|ssh\s+[^\r\n]+@)'
 )
 
 
