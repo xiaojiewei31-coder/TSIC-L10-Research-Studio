@@ -8,7 +8,6 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDE_PARTS = {'runs', '__pycache__', '.pytest_cache'}
 SECRET = re.compile(rb'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|(?i:password|api[_-]?key)\s*[:=]\s*["\']?[A-Za-z0-9_./+=-]{8,}')
 
 
@@ -30,8 +29,10 @@ def check_history():
         if SECRET.search((ROOT / name).read_bytes()):
             raise ValueError('SECRET_PATTERN:' + name)
     # Inspect every historical blob too, not just the current checkout.
-    for oid in set(git('rev-list', '--objects', '--all').decode().splitlines()):
-        ident = oid.split()[0]
+    for record in set(git('rev-list', '--objects', '--all').decode().splitlines()):
+        ident, *historical_path = record.split(' ', 1)
+        if historical_path and Path(historical_path[0]).suffix.lower() in {'.npz', '.parquet', '.feather', '.db', '.sqlite'}:
+            raise ValueError('PRIVATE_DATA_IN_GIT_HISTORY:' + historical_path[0])
         if git('cat-file', '-t', ident).strip() != b'blob':
             continue
         data = git('cat-file', '-p', ident)
@@ -48,8 +49,10 @@ def main():
     if output.name != '23300660020-aic.zip' or ROOT in output.parents:
         raise ValueError('OUTPUT_NAME_OR_LOCATION')
     tracked = check_history()
-    files = [p for p in ROOT.rglob('*') if p.is_file() and not set(p.relative_to(ROOT).parts) & EXCLUDE_PARTS
-             and p.suffix.lower() != '.zip']
+    # Include exactly committed project files and the complete local .git directory.
+    # Ignored or untracked files (including local run evidence) never enter the ZIP.
+    files = [ROOT / name for name in tracked]
+    files += [p for p in (ROOT / '.git').rglob('*') if p.is_file()]
     if not any(p.relative_to(ROOT).as_posix() == '.git/HEAD' for p in files):
         raise ValueError('GIT_HEAD_MISSING')
     output.parent.mkdir(parents=True, exist_ok=True)
