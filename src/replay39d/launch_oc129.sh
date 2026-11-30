@@ -43,6 +43,21 @@ cp "$APPROVAL" "$ROOT/APPROVAL.json"
   else
     code=$?
   fi
+  if [ "$code" -eq 124 ]; then
+    "$PYTHON" - "$ROOT" <<'PY' || true
+import json, os, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+path = root / 'RUN_STATE.json'
+if path.is_file():
+    state = json.loads(path.read_text())
+    if state.get('status') == 'RUNNING':
+        state['status'] = 'TIMED_OUT'
+        state['failure_class'] = 'BUDGET_TIMEOUT'
+        tmp = path.with_suffix('.json.tmp')
+        tmp.write_text(json.dumps(state, allow_nan=False, indent=2) + '\n')
+        os.replace(tmp, path)
+PY
+  fi
   printf '%s\n' "$code" > "$ROOT/REMOTE_EXIT.tmp"
   mv "$ROOT/REMOTE_EXIT.tmp" "$ROOT/REMOTE_EXIT"
 ) </dev/null >/dev/null 2>&1 &

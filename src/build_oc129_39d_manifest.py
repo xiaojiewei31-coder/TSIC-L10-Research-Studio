@@ -32,7 +32,7 @@ def main():
     if a.workers < 1 or a.max_wall_minutes < 1:
         raise ValueError('BUDGET_HOLD')
     manifest = {'schema_version': 1, 'stage': 'oc129_39d_cache',
-                'batch': 'COURSE_OC129_39D_REPLAY_V1', 'factor_ids': ['OC129'],
+                'batch': 'COURSE_OC129_39D_REPLAY_V2', 'factor_ids': ['OC129'],
                 'dates': list(DATES), 'root': a.root, 'claim': a.claim,
                 'cache_root': a.cache_root, 'cache_manifest_sha256': a.cache_manifest_sha256.lower(),
                 'foundation_dir': a.foundation_dir, 'foundation_sha256': a.foundation_sha256.lower(),

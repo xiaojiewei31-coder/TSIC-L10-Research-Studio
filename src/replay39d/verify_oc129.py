@@ -62,6 +62,17 @@ def verify(root, baseline=None):
     summary = load(result / 'ic_summary.json')
     if len(rows) != 39 or len(dq) != 39 or len({r['date'] for r in rows}) != 39:
         raise ValueError('ROW_GRID_HOLD')
+    shards = {}
+    for path in sorted((root / 'shard_stats').glob('*.json')):
+        record = load(path)
+        item = record['item']
+        task = item['task']
+        key = f'{task[0]}_{task[1]}_{task[4]}'
+        if record['identity'] != identity or path.stem != key or key in shards:
+            raise ValueError('SHARD_IDENTITY_HOLD')
+        shards[key] = item
+    if len(shards) != 312:
+        raise ValueError('SHARD_GRID_HOLD')
     values = []
     baseline_map = None
     if baseline is not None:
@@ -77,6 +88,15 @@ def verify(root, baseline=None):
             raise ValueError('ROW_IDENTITY_HOLD')
         if day['identity'] != identity or len(day['shards']) != 8 or len(set(day['shards'])) != 8:
             raise ValueError('CHECKPOINT_IDENTITY_HOLD')
+        pieces = [shards[key] for key in day['shards']]
+        if any(piece['task'][0] != date for piece in pieces):
+            raise ValueError('SHARD_DATE_HOLD')
+        for column in range(6):
+            expected = math.fsum(piece['stat'][column] for piece in pieces)
+            if not math.isclose(expected, day['stat'][column], rel_tol=1e-10, abs_tol=1e-6):
+                raise ValueError('SHARD_STAT_MERGE_HOLD')
+        if sum(piece['label_n'] for piece in pieces) != day['label_n']:
+            raise ValueError('SHARD_LABEL_MERGE_HOLD')
         ic = independently_recompute(day['stat'])
         check_close(ic, float(row['ic']), 'DAILY_IC_HOLD')
         check_close(ic, day['ic'], 'CHECKPOINT_IC_HOLD')

@@ -46,11 +46,20 @@ class OC129ReplayTest(unittest.TestCase):
             (root / 'COMPLETE').write_text('PASS\n', encoding='utf-8')
             daily = {}
             (root / 'daily_stats').mkdir()
+            (root / 'shard_stats').mkdir()
             for index, date in enumerate(producer.DATES):
                 x = np.array([0., 1., 2., 3.])
                 y = np.array([0., 1., 2., 3. + index / 20])
                 s = [v * 8 for v in producer.stat(x, y)]
                 ic = producer.corr(s)
+                for ex in (1, 2):
+                    for part in range(4):
+                        task = [date, ex, 0, 0, part]
+                        item = {'task': task, 'stocks': 1, 'label_n': 4, 'finite': 4,
+                                'inf': 0, 'minimum': 0., 'maximum': 3.,
+                                'stat': producer.stat(x, y)}
+                        producer.atomic_json(root / 'shard_stats' / f'{date}_{ex}_{part}.json',
+                                             {'identity': identity, 'item': item})
                 day = {'date': date, 'identity': identity, 'shards': [f'{date}_{ex}_{part}' for ex in (1, 2) for part in range(4)],
                        'stocks': 8, 'label_n': 32, 'n_common': 32, 'finite': 32,
                        'inf': 0, 'minimum': 0., 'maximum': 3., 'stat': s,

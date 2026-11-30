@@ -163,6 +163,10 @@ def fold(date, pieces, identity):
                             and sum(p['inf'] for p in pieces) == 0 and ic is not None)}
 
 
+def task_key(task):
+    return f'{task[0]}_{task[1]}_{task[4]}'
+
+
 def finalize(root, daily, identity):
     result = root / 'result'
     # A compatible resume may need finalization-only after all date checkpoints
@@ -224,6 +228,9 @@ def run(contract_path, resume=False):
     tasks = universe['tasks']
     if universe['identity'] != foundation.identity() or len(tasks) != 312 or sorted({t[0] for t in tasks}) != list(DATES):
         raise ValueError('UNIVERSE_IDENTITY_HOLD')
+    expected_tasks = {tuple(t) for t in tasks}
+    if len(expected_tasks) != 312:
+        raise ValueError('DUPLICATE_SOURCE_TASK_HOLD')
     identity = {'claim': claim, 'contract_sha256': sha(contract_path),
                 'runner_sha256': sha(__file__),
                 'cache_manifest_sha256': contract['cache_manifest_sha256'],
@@ -232,7 +239,7 @@ def run(contract_path, resume=False):
     state_path = root / 'RUN_STATE.json'
     if resume:
         state = strict_json(state_path)
-        if state['identity'] != identity or state['status'] not in ('FAILED', 'INTERRUPTED'):
+        if state['identity'] != identity or state['status'] not in ('FAILED', 'INTERRUPTED', 'TIMED_OUT'):
             raise ValueError('RESUME_IDENTITY_HOLD')
         daily = {}
         for path in sorted((root / 'daily_stats').glob('*.json')):
@@ -242,18 +249,42 @@ def run(contract_path, resume=False):
             daily[day['date']] = day
         if not set(state['completed_dates']).issubset(daily):
             raise ValueError('CHECKPOINT_CLOSURE_HOLD')
+        saved = {}
+        for path in sorted((root / 'shard_stats').glob('*.json')):
+            record = strict_json(path)
+            item = record['item']
+            key = task_key(item['task'])
+            if (record['identity'] != identity or path.stem != key or
+                key in saved or tuple(item['task']) not in expected_tasks):
+                raise ValueError('SHARD_CHECKPOINT_IDENTITY_HOLD')
+            saved[key] = item
+        if any(sum(item['task'][0] == date for item in saved.values()) != 8 for date in daily):
+            raise ValueError('DAILY_SHARD_CLOSURE_HOLD')
     else:
-        if state_path.exists() or (root / 'daily_stats').exists():
+        if state_path.exists() or (root / 'daily_stats').exists() or (root / 'shard_stats').exists():
             raise ValueError('DUPLICATE_START_HOLD')
         (root / 'daily_stats').mkdir()
+        (root / 'shard_stats').mkdir()
         daily = {}
+        saved = {}
     state = {'status': 'RUNNING', 'identity': identity, 'planned_shards': 312,
-             'completed_shards': 8 * len(daily), 'planned_dates': 39,
+             'completed_shards': len(saved), 'planned_dates': 39,
              'completed_dates': sorted(daily), 'errors': 0, 'started_unix': time.time()}
     atomic_json(state_path, state)
-    remaining = [task for task in tasks if task[0] not in daily]
-    pieces = {d: [] for d in DATES if d not in daily}
+    remaining = [task for task in tasks if task_key(task) not in saved]
+    pieces = {d: [item for item in saved.values() if item['task'][0] == d]
+              for d in DATES if d not in daily}
     try:
+        for date in list(pieces):
+            if len(pieces[date]) == 8:
+                day = fold(date, pieces[date], identity)
+                source_day = strict_json(source / 'daily_stats' / f'{date}.json')
+                if not source_day['date_complete'] or day['label_n'] != source_day['label_n'] or day['stocks'] > source_day['stocks']:
+                    raise ValueError('SOURCE_DAILY_HOLD:' + date)
+                atomic_json(root / 'daily_stats' / f'{date}.json', day)
+                daily[date] = day
+                state['completed_dates'] = sorted(daily)
+                atomic_json(state_path, state)
         with ProcessPoolExecutor(max_workers=contract['workers'], initializer=setup_worker,
                                  initargs=(str(cache), contract['foundation_dir'],
                                            universe['identity'])) as pool:
@@ -261,7 +292,13 @@ def run(contract_path, resume=False):
             for future in as_completed(futures):
                 item = future.result()
                 date = item['task'][0]
+                key = task_key(item['task'])
+                if key in saved or tuple(item['task']) not in expected_tasks:
+                    raise ValueError('SHARD_RESULT_IDENTITY_HOLD')
+                atomic_json(root / 'shard_stats' / f'{key}.json', {'identity': identity, 'item': item})
+                saved[key] = item
                 pieces[date].append(item)
+                state['completed_shards'] = len(saved)
                 if len(pieces[date]) == 8:
                     day = fold(date, pieces[date], identity)
                     source_day = strict_json(source / 'daily_stats' / f'{date}.json')
@@ -270,9 +307,8 @@ def run(contract_path, resume=False):
                     atomic_json(root / 'daily_stats' / f'{date}.json', day)
                     daily[date] = day
                     state['completed_dates'] = sorted(daily)
-                    state['completed_shards'] = 8 * len(daily)
-                    atomic_json(state_path, state)
                     print(json.dumps({'date_complete': date, 'completed_dates': len(daily)}), flush=True)
+                atomic_json(state_path, state)
         if set(daily) != set(DATES):
             raise ValueError('DATE_CLOSURE_HOLD')
         finalize(root, daily, identity)
