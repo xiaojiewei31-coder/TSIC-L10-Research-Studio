@@ -1,0 +1,77 @@
+import csv
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src/replay39d'))
+import run_oc129 as producer
+import verify_oc129 as independent
+
+
+class OC129ReplayTest(unittest.TestCase):
+    def test_oc129_single_column_anchor_mirror_and_scale(self):
+        label = np.zeros(12)
+        shared = {'session_id': np.ones(12, dtype=np.int64),
+                  'book_valid': np.ones(12, dtype=bool)}
+        episodes = {'interval': np.array([1]), 'active_side': np.array([0]),
+                    'q_pre': np.array([100.]), 'x_pre': np.array([40.]),
+                    'c_pre': np.array([20.]), 'rpost': np.array([20.]),
+                    'weight': np.array([1.])}
+        value = producer.project_oc129(shared, episodes, label)
+        self.assertAlmostEqual(value[1], .5)
+        self.assertTrue(np.isnan(value[0]))
+        mirrored = dict(episodes, active_side=np.array([1]))
+        self.assertAlmostEqual(producer.project_oc129(shared, mirrored, label)[1], -.5)
+        scaled = dict(episodes)
+        for key in ('q_pre', 'x_pre', 'c_pre', 'rpost'):
+            scaled[key] = episodes[key] * 3
+        np.testing.assert_allclose(value, producer.project_oc129(shared, scaled, label), equal_nan=True)
+
+    def test_finalizer_and_independent_recompute(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            contract = root / 'payload_manifest.json'
+            contract.write_text(json.dumps({'claim': 'synthetic-oc129'}), encoding='utf-8')
+            identity = {'claim': 'synthetic-oc129',
+                        'contract_sha256': hashlib.sha256(contract.read_bytes()).hexdigest()}
+            (root / 'CLAIM').write_text('synthetic-oc129\n', encoding='utf-8')
+            (root / 'REMOTE_EXIT').write_text('0\n', encoding='utf-8')
+            (root / 'COMPLETE').write_text('PASS\n', encoding='utf-8')
+            daily = {}
+            (root / 'daily_stats').mkdir()
+            for index, date in enumerate(producer.DATES):
+                x = np.array([0., 1., 2., 3.])
+                y = np.array([0., 1., 2., 3. + index / 20])
+                s = [v * 8 for v in producer.stat(x, y)]
+                ic = producer.corr(s)
+                day = {'date': date, 'identity': identity, 'shards': [f'{date}_{ex}_{part}' for ex in (1, 2) for part in range(4)],
+                       'stocks': 8, 'label_n': 32, 'n_common': 32, 'finite': 32,
+                       'inf': 0, 'minimum': 0., 'maximum': 3., 'stat': s,
+                       'ic': ic, 'coverage': 1., 'dq_pass': False}
+                daily[date] = day
+                producer.atomic_json(root / 'daily_stats' / f'{date}.json', day)
+            producer.finalize(root, daily, identity)
+            producer.atomic_json(root / 'RUN_STATE.json', {'status': 'COMPLETE', 'validation': 'PASS',
+                'identity': identity, 'completed_shards': 312, 'errors': 0,
+                'completed_dates': list(producer.DATES)})
+            self.assertEqual(independent.verify(root)['status'], 'PASS')
+            path = root / 'result/ic_daily.csv'
+            with path.open(newline='', encoding='utf-8') as stream:
+                rows = list(csv.DictReader(stream))
+            rows[0]['ic'] = '0.123'
+            with path.open('w', newline='', encoding='utf-8') as stream:
+                writer = csv.DictWriter(stream, rows[0].keys())
+                writer.writeheader(); writer.writerows(rows)
+            with self.assertRaisesRegex(ValueError, 'DAILY_IC_HOLD'):
+                independent.verify(root)
+
+
+if __name__ == '__main__':
+    unittest.main()
