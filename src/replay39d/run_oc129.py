@@ -7,6 +7,7 @@ import argparse
 import csv
 import hashlib
 import importlib
+import io
 import json
 import math
 import os
@@ -115,12 +116,18 @@ def worker(task):
     if meta['identity'] != SOURCE_IDENTITY or meta['task'] != task:
         raise ValueError('CACHE_IDENTITY_HOLD')
     archive = shard / 'stocks.zip'
-    if archive.stat().st_size != meta['files']['stocks.zip']['size'] or sha(archive).upper() != meta['files']['stocks.zip']['sha256'].upper():
+    expected_size = meta['files']['stocks.zip']['size']
+    if archive.stat().st_size != expected_size or expected_size > 2 * 1024 ** 3:
+        raise ValueError('CACHE_SIZE_HOLD')
+    packed_bytes = archive.read_bytes()
+    if len(packed_bytes) != expected_size or hashlib.sha256(packed_bytes).hexdigest().upper() != meta['files']['stocks.zip']['sha256'].upper():
         raise ValueError('CACHE_SHA_HOLD')
     total = np.zeros(6, dtype=float)
     stocks = label_n = finite = inf = 0
     low = high = None
-    with zipfile.ZipFile(archive) as packed:
+    # Keep the validated compressed bytes in memory for ZIP decoding. This
+    # preserves the full-file SHA gate while avoiding a second physical read.
+    with zipfile.ZipFile(io.BytesIO(packed_bytes)) as packed:
         for member in packed.namelist():
             data = FOUNDATION.decode(packed.read(member))
             shared, episodes, label = data['shared'], data['episodes'], data['label']

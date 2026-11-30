@@ -4,7 +4,9 @@ import json
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -16,6 +18,37 @@ import verify_oc129 as independent
 
 
 class OC129ReplayTest(unittest.TestCase):
+    def test_worker_validates_archive_sha_with_one_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shard = root / '20251103_1_0'
+            shard.mkdir()
+            archive = shard / 'stocks.zip'
+            with zipfile.ZipFile(archive, 'w') as packed:
+                packed.writestr('fixture', b'fixture')
+            task = ['20251103', 1, 0, 0, 0]
+            identity = {'synthetic': True}
+            producer.atomic_json(shard / 'manifest.json', {'identity': identity, 'task': task,
+                'files': {'stocks.zip': {'size': archive.stat().st_size,
+                                         'sha256': hashlib.sha256(archive.read_bytes()).hexdigest()}}})
+            shared = {'session_id': np.ones(12, dtype=np.int64),
+                      'book_valid': np.ones(12, dtype=bool)}
+            episodes = {'interval': np.array([1]), 'active_side': np.array([0]),
+                        'q_pre': np.array([100.]), 'x_pre': np.array([40.]),
+                        'c_pre': np.array([20.]), 'rpost': np.array([20.]),
+                        'weight': np.array([1.])}
+            old = (producer.FOUNDATION, producer.CACHE, producer.SOURCE_IDENTITY)
+            try:
+                producer.FOUNDATION = SimpleNamespace(decode=lambda raw: {
+                    'shared': shared, 'episodes': episodes, 'label': np.arange(12.)})
+                producer.CACHE, producer.SOURCE_IDENTITY = root, identity
+                self.assertEqual(producer.worker(task)['stat'][0], 1)
+                archive.write_bytes(archive.read_bytes() + b'corrupt')
+                with self.assertRaisesRegex(ValueError, 'CACHE_SIZE_HOLD'):
+                    producer.worker(task)
+            finally:
+                producer.FOUNDATION, producer.CACHE, producer.SOURCE_IDENTITY = old
+
     def test_oc129_single_column_anchor_mirror_and_scale(self):
         label = np.zeros(12)
         shared = {'session_id': np.ones(12, dtype=np.int64),
