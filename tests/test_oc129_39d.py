@@ -67,6 +67,16 @@ class OC129ReplayTest(unittest.TestCase):
             scaled[key] = episodes[key] * 3
         np.testing.assert_allclose(value, producer.project_oc129(shared, scaled, label), equal_nan=True)
 
+    def test_oc129_empty_episodes_preserve_missing_factor(self):
+        label = np.zeros(12)
+        shared = {'session_id': np.ones(12, dtype=np.int64),
+                  'book_valid': np.ones(12, dtype=bool)}
+        episodes = {key: np.array([], dtype=np.int64) for key in
+                    ('interval', 'active_side', 'q_pre', 'x_pre', 'c_pre', 'rpost', 'weight')}
+        value = producer.project_oc129(shared, episodes, label)
+        self.assertEqual(value.dtype, np.dtype(float))
+        self.assertTrue(np.isnan(value).all())
+
     def test_finalizer_and_independent_recompute(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

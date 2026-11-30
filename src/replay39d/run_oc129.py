@@ -95,7 +95,7 @@ def project_oc129(shared, episodes, label):
     depleted = np.minimum(x + c, q)
     num = np.bincount(index, weights=weight * depleted / (q + r),
                       minlength=2 * n).reshape(2, n)
-    sides = np.divide(num, den, out=np.zeros_like(num), where=den > 0)
+    sides = np.divide(num, den, out=np.zeros_like(num, dtype=float), where=den > 0)
     value = sides[0] - sides[1]
     value[(den[0] <= 0) & (den[1] <= 0)] = np.nan
     session = shared['session_id']
