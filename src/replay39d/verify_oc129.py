@@ -42,6 +42,7 @@ def verify(root, baseline=None):
     root = Path(root)
     contract_path = root / 'payload_manifest.json'
     contract = load(contract_path)
+    approval = load(root / 'APPROVAL.json')
     state = load(root / 'RUN_STATE.json')
     result = root / 'result'
     manifest = load(result / 'manifest.json')
@@ -52,6 +53,13 @@ def verify(root, baseline=None):
     identity = state['identity']
     if identity != manifest['identity'] or identity['contract_sha256'] != digest(contract_path):
         raise ValueError('PAYLOAD_IDENTITY_HOLD')
+    if approval.get('kind') != 'human_approval_receipt' or approval.get('manifest_sha256') != digest(contract_path):
+        raise ValueError('APPROVAL_IDENTITY_HOLD')
+    if approval.get('factor_ids') != ['OC129'] or approval.get('max_wall_minutes', 0) < contract['max_wall_minutes']:
+        raise ValueError('APPROVAL_SCOPE_HOLD')
+    for key in ('runner_sha256', 'cache_manifest_sha256', 'foundation_sha256', 'factor_sha256'):
+        if identity.get(key) != contract[key]:
+            raise ValueError('PAYLOAD_COMPONENT_HOLD:' + key)
     if (state['completed_shards'], state['errors'], manifest['completed_shards'], manifest['rows']) != (312, 0, 312, 39):
         raise ValueError('TASK_CLOSURE_HOLD')
     if state['completed_dates'] != list(DATES) or manifest['dates'] != list(DATES) or manifest['factor_ids'] != ['OC129']:

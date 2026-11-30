@@ -71,9 +71,18 @@ class OC129ReplayTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             contract = root / 'payload_manifest.json'
-            contract.write_text(json.dumps({'claim': 'synthetic-oc129'}), encoding='utf-8')
+            components = {'runner_sha256': 'runner-synthetic',
+                          'cache_manifest_sha256': 'cache-synthetic',
+                          'foundation_sha256': 'foundation-synthetic',
+                          'factor_sha256': 'factor-synthetic'}
+            contract.write_text(json.dumps({'claim': 'synthetic-oc129',
+                                            'max_wall_minutes': 60, **components}), encoding='utf-8')
             identity = {'claim': 'synthetic-oc129',
-                        'contract_sha256': hashlib.sha256(contract.read_bytes()).hexdigest()}
+                        'contract_sha256': hashlib.sha256(contract.read_bytes()).hexdigest(),
+                        **components}
+            producer.atomic_json(root / 'APPROVAL.json', {'kind': 'human_approval_receipt',
+                'manifest_sha256': identity['contract_sha256'], 'factor_ids': ['OC129'],
+                'max_wall_minutes': 60})
             (root / 'CLAIM').write_text('synthetic-oc129\n', encoding='utf-8')
             (root / 'REMOTE_EXIT').write_text('0\n', encoding='utf-8')
             (root / 'COMPLETE').write_text('PASS\n', encoding='utf-8')
