@@ -11,7 +11,7 @@
 
 TSIC-L10 Research Studio 是一个演示用的 AI 原生量化研究服务。客户是有十档盘口与事件基础缓存的研究负责人。客户给出研究问题和数据权限；Agent 团队扫描旧研究、提出机制、登记冻结规格，程序计算五日 IC/DQ 与共同样本去重，负责人冻结最终候选后评价 39 日，独立程序复算，最后交付可追溯的因子公式 Markdown 档案。客户据此决定是否继续研究；IC 不等于收益、独立 alpha 或生产可用。
 
-本次固定案例是 **OC67 → OC113 → OC129 → OC159** 的旧库存受击机制演进。旧日期和结果已经接触，本次运行是工作流回放，不声称新样本外发现。2026-11-18 使用**已有缓存**的新五日 root 已真实完成并由本地独立程序复算通过；OC159 与 OC129 在共同样本上高度相关。负责人据冻结去重门选 OC129 单独进入真实 39 日回放；v1 **超时失败**，v2 **空事件类型错误失败**，均没有 39 日结果。v3 最小修复通过本地测试，停在新业务批准门。历史 39 日结果只作案例背景。详见 [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md) 与 [REAL_39D_STATUS.md](REAL_39D_STATUS.md)。
+本次固定案例是 **OC67 → OC113 → OC129 → OC159** 的旧库存受击机制演进。旧日期和结果已经接触，本次运行是工作流回放，不声称新样本外发现。2026-11-18 使用**已有缓存**的新五日 root 已真实完成并由本地独立程序复算通过；OC159 与 OC129 在共同样本上高度相关。负责人据冻结去重门选 OC129 单独进入真实 39 日回放；v1 **超时失败**、v2 **空事件类型错误失败**，失败证据保留；另批批准的 v3 完成 312/312 分片、39/39 日，本地独立复算与旧接受版同式 parity 通过。详见 [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md)、[OC129_39D_ACCEPTANCE.md](OC129_39D_ACCEPTANCE.md) 与 [REAL_39D_STATUS.md](REAL_39D_STATUS.md)。
 
 ## 快速演示
 
@@ -37,7 +37,9 @@ python src/closed_loop_demo.py
 | [CASE_STUDY.md](CASE_STUDY.md) | 四因子机制演进与历史边界 |
 | [REPLAY_CONTRACT_DRAFT.md](REPLAY_CONTRACT_DRAFT.md) | 冻结来源、缓存身份和业务停止门 |
 | [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md) | 新五日回放终态与独立复算结论 |
-| [REAL_39D_STATUS.md](REAL_39D_STATUS.md) | 两次真实 39 日失败与 v3 审批状态的脱敏摘要 |
+| [REAL_39D_STATUS.md](REAL_39D_STATUS.md) | 两次真实 39 日失败与 v3 成功的脱敏摘要 |
+| [OC129_39D_ACCEPTANCE.md](OC129_39D_ACCEPTANCE.md) | v3 真实终态和独立复算的脱敏验收 |
+| [REAL_OC129_39D_REDACTED_REPORT.md](REAL_OC129_39D_REDACTED_REPORT.md) | 真实公式报告的可分享脱敏版本 |
 | `src/`、`tests/`、`prompts/`、`skills/`、`config/`、`examples/` | 原型代码、测试、Agent 指令与可复用技能、配置、可分享输入输出 |
 | `SOURCE_PROVENANCE.md`、`TASK.md`、`STATUS.md`、`HANDOFF.md` | 选择性移植、阶段合同、真实证据与跨轮状态 |
 

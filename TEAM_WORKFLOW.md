@@ -42,4 +42,4 @@ flowchart TD
 
 确定性程序负责缓存标准化、固定基础快照与 s10、因子矩阵、Pearson 充分统计、DQ、相关、检查点和严格 JSON。每阶段绑定规格、代码、数据 manifest 与 Git commit 的身份。超时、预算、身份、数据、计算和收尾故障分别留痕；首错只允许有限的针对性修复和重验。新版本在相同冻结输入与共同样本上与固定基线比较，失败保留；回滚登记旧验收 commit 与新运行身份，不改写历史。
 
-当前 `src/core.py` 是可离线运行的合成控制器原型；`src/product_demo.py` 生成五日 SYNTHETIC 档案，`src/closed_loop_demo.py` 与 `src/verify_synthetic_39d.py` 展示模拟批准后的合成 39 日评价、独立复算和最终报告；`src/replay5d/` 与 `src/verify_five.py` 对应已完成的真实缓存五日计算和独立复算。真实 39 日首次运行超时失败，修复版仍需新预算批准；图中的真实终态与报告链尚未完成。
+当前 `src/core.py` 是可离线运行的合成控制器原型；`src/product_demo.py` 生成五日 SYNTHETIC 档案，`src/closed_loop_demo.py` 与 `src/verify_synthetic_39d.py` 展示模拟批准后的合成 39 日评价、独立复算和最终报告；`src/replay5d/` 与 `src/verify_five.py` 对应已完成的真实缓存五日计算和独立复算。真实 39 日 v1 超时、v2 类型错误均保留失败证据；v3 经单独批准后真实完成 312/312 分片、39/39 日、本地独立复算和私有报告，提交包提供脱敏版本。

@@ -15,4 +15,4 @@ description: Replay a frozen TSIC-L10 factor batch from customer-provided cache 
 6. 独立验证 Agent 从分片/按日充分统计重算 IC、DQ、覆盖、去重共同样本与汇总，核对 SHA、行数、宇宙、严格 JSON 和终态；生产摘要不等于独立证据。
 7. 五日后由负责人冻结 39 日最终候选及预算。39 日只评价自身 IC/DQ/覆盖；报告 Agent 只从已验收规格与结果生成公式 Markdown，保留原始符号与弱/负/失败结论。
 
-控制器只决定下一允许阶段，不替代研究负责人判断。`src/demo.py` 与 `src/product_demo.py` 是离线合成原型；真实五日证据见 `FIVE_DAY_ACCEPTANCE.md`，新39日未运行。
+控制器只决定下一允许阶段，不替代研究负责人判断。`src/demo.py` 与 `src/product_demo.py` 是离线合成原型；真实五日证据见 `FIVE_DAY_ACCEPTANCE.md`，真实 OC129 39 日 v3 验收见 `OC129_39D_ACCEPTANCE.md`。历史窗口已接触，不称独立样本外。

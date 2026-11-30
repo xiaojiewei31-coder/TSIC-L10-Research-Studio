@@ -1,5 +1,7 @@
 # 跨轮交接
 
+2026-11-30 当前课程交付状态：真实五日验收和 OC129 39 日 v3 终态均独立复算 PASS；v1 超时、v2 空事件类型错误仍是失败记录。v3 312/312、39/39、0错、EXIT=0/COMPLETE=PASS；私有详细报告不进入共享包。共享验收与脱敏公式报告在根目录，离线合成闭环仍可重放。剩余仅运行测试、Git/ZIP 敏感扫描和打包；勿把已接触窗口称新样本外。
+
 最新：课程五日缓存回放已终态并本地独立复算 PASS，40/40、5/5、0错、35条日IC、18对相关、20参照单元 parity，见 `FIVE_DAY_ACCEPTANCE.md`。OC159 与 OC129 rho=[aggregate-redacted]，按旧冻结去重门不进入39日。下一业务阶段须由负责人冻结最终候选与39日缓存 manifest/预算；不得自动启动39日。
 
 最新：课程四因子五日缓存新 root `/example/tsic_course_l10_five_20261118_v1` 已在 2026-11-18 唯一启动，PID 55268、claim `tsic-course-l10-five-20261118-v1`。manifest SHA `7094f4318183e3f53f60c04bb8af8fcbeff726e10ee785d958d7082e42e5cc4b`。首次快照 RUNNING 0/40、0错、EXIT待产生、COMPLETE缺失。不要重启；下一轮只读固定 root 状态，终态抓回充分统计并独立复算。39日未获准入，不自动启动。

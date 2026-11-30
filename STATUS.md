@@ -1,5 +1,7 @@
 # 状态
 
+2026-11-30 课程脱敏副本已同步真实 OC129 v3 终态：负责人单独批准精确新身份后，312/312 分片、39/39 日期、0错、EXIT=0/COMPLETE=PASS，约 304 秒；363 个抓回控制/统计/结果文件远近 SHA 一致，本地独立复算和旧接受版每日 IC/n/label_n parity PASS。真实详细数值报告与原始证据留私有目录，不在提交包。共享 `OC129_39D_ACCEPTANCE.md`、`REAL_OC129_39D_REDACTED_REPORT.md` 仅说明可审查的结论和公式；v1/v2 失败如实保留。历史窗口已接触，不称独立样本外。
+
 2026-11-27 课程闭环增强：提交副本新增完全离线的合成五日→模拟负责人批准→39 个合成日→独立复算→最终 Markdown 报告演示。`python -m unittest discover -s tests -q` 8 项 PASS；`python src/closed_loop_demo.py` 输出 `SYNTHETIC_CLOSED_LOOP_PASS`。该演示不代表真实客户批准或真实 39 日运行；真实课程案例仍停在 39 日审批门。
 
 2026-11-27 提交身份补全：用户提供姓名 `wei xintong`，已更新 README 和课程核对说明；此前“待填写”记录保留为真实历史。仅修改身份与说明，不改变五日结果或39日审批状态。更新后重新运行离线测试、Git/敏感内容检查与完整 ZIP 打包。
