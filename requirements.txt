@@ -1,0 +1,2 @@
+# Only needed for replay regression tests and cached-market calculation modules.
+numpy>=1.26,<3

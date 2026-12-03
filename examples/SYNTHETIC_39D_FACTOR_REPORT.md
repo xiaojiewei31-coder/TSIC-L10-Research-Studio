@@ -3,7 +3,7 @@
 > 全部输入与批准收据均为合成课堂情景；不是实际 39 日市场研究、客户批准或投资结论。
 
 - 因子：`SYNTHETIC_BOOK_PRESSURE_V1`
-- 冻结输入 SHA256：`7a0e29bef77339958baabef656e913511de923c6d108fda810b373c3cd9d62b8`
+- 冻结输入 SHA256：`2be830e4444016cfee762bdc37da37d406af9f6c33ae750a68c1ca7c1915c0af`
 - 演示公式：`(visible_buy_qty - visible_sell_qty) / (visible_buy_qty + visible_sell_qty)`
 - 五日筛选：5/5 合成日，Pearson IC 保留原始符号。
 - 五日 Mean IC：+0.987893

@@ -1,6 +1,6 @@
 # 最新 Final Project 要求与本项目对应说明
 
-来源：`C:\example-user\Downloads\FinalProject.pdf`，标题 **Build Your Own AI-Native Company**，一页，2026 Fall。它要求的是**可工作的 AI 原生公司原型**及完整 Git 历史，不要求 LaTeX、真实投资收益或生产级平台。早期 `final_project.pdf` 的“长期 Agent 工作流”题目和 `studentID-final-project.zip` 文件名已被新版替代。
+来源：本机 `FinalProject (1).pdf`，标题 **Build Your Own AI-Native Company**，一页，AI Coding in Finance Fall 2026；2026-12-03 逐条核对。新版明确允许 quantitative research 产品，要求可工作的公司原型，不要求完整生产系统。因子档案服务的选题成立，但必须展示客户需求到产品验收的工作闭环；IC 不是交易收益。ZIP 名称为 `studentID-aic.zip`。
 
 | 新版原文要求的意思 | 本项目如何实现 | 证据与边界 |
 |---|---|---|
@@ -21,3 +21,8 @@
 ## 诚实的完成度
 
 **已实现**：离线合成五日→39 日→报告闭环、控制/验证演示、缓存五日新 root 的唯一运行和独立复算、五日同簇去重、真实 39 日 v1 超时和 v2 空事件类型错误的故障证据、逐分片检查点、v3 单独批准后真实完成 312/312 分片与 39/39 日、本地独立复算、旧接受版同式 parity 和私有因子公式报告。**尚未实现**：关聊后主动投递、生产身份签名、真正未接触评价期。旧 39 日数值只在本次完成后作 parity，不用于选公式或改门槛；已接触窗口不能称新样本外。这些边界不影响课程原型展示，但不应写成已完成的生产能力。
+
+
+## 本机补充验收
+
+见 `SUBMISSION_REVIEW.md`：新版逐项证据、原型与设计的区别、实际本地运行记录、用户最小演练步骤。运行 `python3 src/course_acceptance.py` 复现本机验收。

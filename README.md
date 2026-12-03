@@ -13,6 +13,17 @@ TSIC-L10 Research Studio 是一个演示用的 AI 原生量化研究服务。客
 
 本次固定案例是 **OC67 → OC113 → OC129 → OC159** 的旧库存受击机制演进。旧日期和结果已经接触，本次运行是工作流回放，不声称新样本外发现。2026-11-18 使用**已有缓存**的新五日 root 已真实完成并由本地独立程序复算通过；OC159 与 OC129 在共同样本上高度相关。负责人据冻结去重门选 OC129 单独进入真实 39 日回放；v1 **超时失败**、v2 **空事件类型错误失败**，失败证据保留；另批批准的 v3 完成 312/312 分片、39/39 日，本地独立复算与旧接受版同式 parity 通过。详见 [FIVE_DAY_ACCEPTANCE.md](FIVE_DAY_ACCEPTANCE.md)、[OC129_39D_ACCEPTANCE.md](OC129_39D_ACCEPTANCE.md) 与 [REAL_39D_STATUS.md](REAL_39D_STATUS.md)。
 
+## 2026-12-03 新版复核与一键验收
+
+已按 `docs/COURSE_REQUIREMENTS.pdf`（本机新版 FinalProject (1).pdf）核对。完整对应关系、可运行范围及本人最小演练见 [SUBMISSION_REVIEW.md](SUBMISSION_REVIEW.md)。团队角色和工作流是公司设计；离线原型使用确定性脚本，不声称本地演示会启动模型团队。
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 src/course_acceptance.py
+```
+
+已有 NumPy 时可直接运行第二条。Python 3.10+；本次实际在 Python 3.12、NumPy 2.1.2 验收。Windows 可使用 `python`。证据为 `examples/course_acceptance.json`，包括 12 项测试、三个演示、两个独立进程间恢复，以及固定输入上错误产物的拒绝与基线恢复。此入口不访问网络或真实市场数据；重复运行会更新示例产物和本次验收时间，不自动提交或改动 Git 历史。
+
 ## 快速演示
 
 依赖：Python 3.10+；完整测试还需 NumPy。`demo.py`、`product_demo.py` 与 `closed_loop_demo.py` 只用标准库。离线命令不会访问数据库、远端或私有市场数据：
