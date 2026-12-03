@@ -63,3 +63,14 @@ python src/closed_loop_demo.py
 ## 提交包脱敏边界
 
 课程提交使用独立的脱敏仓库副本，保留真实开发提交的先后顺序，并增加安全审查提交；为移除历史中的内部路径和实际五日汇总数值，副本重写了 Git 对象，因此提交哈希与本机原开发仓库不同。原开发仓库历史未重写。提交包不含公司机器的主机名、账号、连接命令、数据库连接串、凭据、原始行情记录或缓存。远端目录已统一改为示例路径；五日真实汇总数值在共享文档中以 `[aggregate-redacted]` 标记。离线合成示例的数值可公开复算。`src/replay5d/` 保留通用计算接口和因子逻辑，真实运行仍需客户自行提供获授权的数据适配与环境配置。
+
+
+## 本机 Python 版本提醒
+
+ds 默认 Anaconda 环境可能调用 Python 3.9，不满足此原型的 Python 3.10+ 要求。可先用 `python3 --version` 确认。此机器已安装 Python 3.12，并成功使用以下命令运行全部验收：
+
+```sh
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 src/course_acceptance.py
+```
+
+上述绝对路径仅用于本机。换电脑时选择 Python 3.10+ 环境，并在同一环境安装 requirements.txt；Windows 可使用 `py -3.12`（已安装该版本时）。

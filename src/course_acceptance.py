@@ -12,6 +12,9 @@ from datetime import datetime, timezone
 from closed_loop_demo import build, evaluation_days
 from verify_synthetic_39d import verify
 
+if sys.version_info < (3, 10):
+    raise SystemExit('Python 3.10+ required (statistics.correlation). Use Python 3.12 or a 3.10+ environment.')
+
 ROOT = Path(__file__).resolve().parents[1]
 
 

@@ -51,3 +51,14 @@ Windows 若使用 `python`，替换命令名即可。已有依赖时不必重复
 ## 剩余边界
 
 私有历史结果只含摘要，阅卷者无法从 ZIP 独立重算真实市场 IC；可完整复现的是公开合成原型和本地回归测试。没有常驻模型团队、关聊主动通知、生产级身份签名或真实交易执行。金融质量采用固定机制与时间口径、覆盖/DQ、去重、独立复算和完整披露衡量，不把研究档案包装成净收益证明。
+
+
+## 本机 Python 版本提醒
+
+ds 默认 Anaconda 环境可能调用 Python 3.9，不满足此原型的 Python 3.10+ 要求。可先用 `python3 --version` 确认。此机器已安装 Python 3.12，并成功使用以下命令运行全部验收：
+
+```sh
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 src/course_acceptance.py
+```
+
+上述绝对路径仅用于本机。换电脑时选择 Python 3.10+ 环境，并在同一环境安装 requirements.txt；Windows 可使用 `py -3.12`（已安装该版本时）。
