@@ -4,7 +4,7 @@ AI Coding in Finance · Final Project
 
 - 学号：23300660020
 - 姓名：wei xintong
-- GitHub 仓库 URL：暂无；完整本地 Git 历史随项目提交。
+- GitHub 仓库 URL：https://github.com/xiaojiewei31-coder/TSIC-L10-Research-Studio
 - 本人贡献：确定研究主题与案例因子、承担研究审批和产品验收；与 Codex 协同完成服务流程、程序实现、验证及文档。
 
 ## 公司与服务
