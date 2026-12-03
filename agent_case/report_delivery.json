@@ -1,0 +1,65 @@
+{
+  "case_id": "SYNTHETIC_CLIENT_REVIEW",
+  "synthetic_only": true,
+  "input_file_sha256": {
+    "AGENTS.md": "aed8ae3f6913c03c55ba78acf424f605aea1bf063f76c5b577afeb535abbc6b9",
+    "agent_case/customer_request.json": "d7b1ed1f760e18bdfc517a5719cbd35436a99b0040d3385b1c1933b693112973",
+    "agent_case/research_plan.md": "42290b76375b6249a893aeaa4abd55876101f8ed60ad68850434e44f62115be1",
+    "agent_case/research_plan.json": "b9dafbbd92fd9d5ddae2d4cbf2c08118e773fab6ddca202911a417ba85d02557",
+    "agent_case/computed_metrics.json": "c30a76033c50066ada312ec7cf8dbb5a45c4303b64c45a07c86ad67b8c6f30cc",
+    "agent_case/quality_verification.json": "8cd5c02e618506c550aecc24097fe42627cca291221abe8e90f3f5c7057ea758",
+    "agent_case/quality_review.md": "c350cb9f3cdfb16de3470c274f98106e01bb1d9a4e59f07b4331aead44d93bbc"
+  },
+  "decision": "STOP_AS_INDEPENDENT_CANDIDATE",
+  "key_metrics": {
+    "pooled_reference_correlations": {
+      "SYN_LINEAR_REFERENCE": {
+        "pearson": 1.0,
+        "n_common": 25
+      },
+      "SYN_SYMMETRIC_REFERENCE": {
+        "pearson": 0.0,
+        "n_common": 25
+      }
+    },
+    "daily_ic": [
+      {
+        "date": "SYN_DAY_01",
+        "pearson": 0.997523394325835,
+        "n_common": 5
+      },
+      {
+        "date": "SYN_DAY_02",
+        "pearson": 0.9895764282430867,
+        "n_common": 5
+      },
+      {
+        "date": "SYN_DAY_03",
+        "pearson": 0.9809724117777998,
+        "n_common": 5
+      },
+      {
+        "date": "SYN_DAY_04",
+        "pearson": 0.9841232948759147,
+        "n_common": 5
+      },
+      {
+        "date": "SYN_DAY_05",
+        "pearson": 0.9872673851728522,
+        "n_common": 5
+      }
+    ],
+    "daily_mean_ic": 0.9878925828790976,
+    "dedup_threshold": 0.9
+  },
+  "statistics_policy": "Quoted from computed_metrics.json; no statistics recomputed by delivery role",
+  "verification_status": "PASS",
+  "verification_receipt_sha256": "8cd5c02e618506c550aecc24097fe42627cca291221abe8e90f3f5c7057ea758",
+  "owner_acceptance": "PENDING_OWNER_REVIEW",
+  "output_paths": [
+    "agent_case/client_report.md",
+    "agent_case/report_delivery.json",
+    "agent_case/report_activity.json"
+  ],
+  "handoff_to": "主协调Agent，随后研究负责人最终验收"
+}

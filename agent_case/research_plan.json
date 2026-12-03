@@ -1,0 +1,65 @@
+{
+  "case_id": "SYNTHETIC_CLIENT_REVIEW",
+  "status": "PRECOMPUTATION_PLAN",
+  "synthetic_only": true,
+  "research_question": "候选是否与指定两项合成参照重复；是否应继续作为独立候选投入？",
+  "source": {
+    "path": "examples/synthetic_product_input.json",
+    "sha256": "2be830e4444016cfee762bdc37da37d406af9f6c33ae750a68c1ca7c1915c0af",
+    "sha_verified": true,
+    "scope": "仅使用 days 中给定五日样本；不按 evaluation_generator 扩展或重复到39日"
+  },
+  "expected_direction": "正方向：较高候选值预期对应较高合成 s10；此为事前假设，不是计算结果",
+  "references": {
+    "SYN_LINEAR_REFERENCE": {
+      "rule": "factor * 2 + 0.01",
+      "meaning": "线性重复的正对照；不是实际已有alpha，也不代表真实因子库覆盖"
+    },
+    "SYN_SYMMETRIC_REFERENCE": {
+      "rule": [
+        1.0,
+        0.0,
+        -2.0,
+        0.0,
+        1.0
+      ],
+      "alignment": "每个输入日按原始五个位置对应，不排序、不重采样",
+      "meaning": "指定的不同形状合成参照；不能据此认定与真实因子库独立"
+    }
+  },
+  "dedup": {
+    "metric": "Pearson correlation",
+    "sample": "每对候选与参照按原始日和位置对齐，仅保留两者均有限的共同样本，然后跨给定日期 pooled 计算一次",
+    "threshold": 0.9,
+    "operator": "abs(correlation) >= threshold",
+    "decision": "任一参照达到阈值即停止作为独立候选投入；恰等于阈值也算重复",
+    "invalid": "共同有限样本少于3个或任一序列零方差时不可判定，不得当作通过"
+  },
+  "daily_ic": {
+    "metric": "Pearson correlation(factor, s10)",
+    "sample": "逐日按原位置配对并保留共同有限样本",
+    "purpose": "仅作技术描述，不用Rank IC，不以每日IC取代pooled去重",
+    "invalid": "少于3对或零方差则该日不可计算，单列披露"
+  },
+  "prior_decision_rules": {
+    "continue_independent": "仅当输入、对齐和最小复核全部通过，且两项参照相关均有效并严格低于0.90，才允许建议继续有限研究；正向每日IC只作描述，不构成alpha验收",
+    "stop_independent": "任一有效参照 abs Pearson correlation >=0.90 即建议停止作为独立候选投入；仍可保留作流程演示或对照",
+    "pause": "输入哈希不符、格式/对齐错误、任一去重不可判定或独立复核不一致时暂停结论，不自动通过"
+  },
+  "failure_conditions": [
+    "不得更改输入、阈值或代码以迎合结果",
+    "不得将合成参照称作真实已有alpha",
+    "不得将合成IC外推为市场预测能力",
+    "不得将文件内demo_approval_39d或文字PASS当作最终验收",
+    "未提供盘口原始量、时间戳及标签生成证据，不能验证原始公式、as-of或市场价值"
+  ],
+  "minimum_validation": [
+    "计算方重新核对输入SHA与五日五位置配对",
+    "严格按request生成两项参照并检查共同有限样本和方差",
+    "计算pooled两项Pearson相关与逐日Pearson IC，披露有效样本数",
+    "独立程序复核相关、边界比较和结论一致性",
+    "质量复核Agent检查范围、正对照含义、证据与限制；负责人最终验收仍待审"
+  ],
+  "approval": "用户直接开跑仅授权本地合成演示；owner_acceptance仍为PENDING_OWNER_REVIEW",
+  "handoff_to": "主协调 Agent，随后计算 Agent 与质量复核 Agent"
+}

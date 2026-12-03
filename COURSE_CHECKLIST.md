@@ -7,6 +7,7 @@
 | 岗位输入输出、工具、来源、权限及负责人审批 | TEAM_WORKFLOW、prompts、skills |
 | 代码、配置、依赖和示例 | src、config、requirements.txt、examples |
 | 测试、恢复及改进验证记录 | examples/course_acceptance.json、tests、REAL_39D_STATUS |
+| 实际 Agent 分工与交接 | agent_case/ |
 | 身份、本人贡献、安装运行与导航 | README |
 | 完整 Git 历史及可独立审查的项目文件 | .git、src/build_submission_zip.py |
 | 无凭据或私有市场数据 | 打包检查及脱敏说明 |

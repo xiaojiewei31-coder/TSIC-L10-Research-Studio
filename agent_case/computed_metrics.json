@@ -1,0 +1,51 @@
+{
+  "case_id": "SYNTHETIC_CLIENT_REVIEW",
+  "synthetic_only": true,
+  "request_sha256": "d7b1ed1f760e18bdfc517a5719cbd35436a99b0040d3385b1c1933b693112973",
+  "source_sha256": "2be830e4444016cfee762bdc37da37d406af9f6c33ae750a68c1ca7c1915c0af",
+  "plan_sha256": "b9dafbbd92fd9d5ddae2d4cbf2c08118e773fab6ddca202911a417ba85d02557",
+  "daily_ic": [
+    {
+      "date": "SYN_DAY_01",
+      "pearson": 0.997523394325835,
+      "n_common": 5
+    },
+    {
+      "date": "SYN_DAY_02",
+      "pearson": 0.9895764282430867,
+      "n_common": 5
+    },
+    {
+      "date": "SYN_DAY_03",
+      "pearson": 0.9809724117777998,
+      "n_common": 5
+    },
+    {
+      "date": "SYN_DAY_04",
+      "pearson": 0.9841232948759147,
+      "n_common": 5
+    },
+    {
+      "date": "SYN_DAY_05",
+      "pearson": 0.9872673851728522,
+      "n_common": 5
+    }
+  ],
+  "daily_mean_ic": 0.9878925828790976,
+  "pooled_reference_correlations": {
+    "SYN_LINEAR_REFERENCE": {
+      "pearson": 1.0,
+      "n_common": 25
+    },
+    "SYN_SYMMETRIC_REFERENCE": {
+      "pearson": 0.0,
+      "n_common": 25
+    }
+  },
+  "dedup_threshold": 0.9,
+  "duplicate_references": [
+    "SYN_LINEAR_REFERENCE"
+  ],
+  "decision": "STOP_AS_INDEPENDENT_CANDIDATE",
+  "owner_acceptance": "PENDING_OWNER_REVIEW"
+}

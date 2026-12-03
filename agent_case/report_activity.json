@@ -1,0 +1,89 @@
+{
+  "role": "报告交付Agent",
+  "read_only_source_paths": [
+    "AGENTS.md",
+    "agent_case/customer_request.json",
+    "agent_case/research_plan.md",
+    "agent_case/research_plan.json",
+    "agent_case/computed_metrics.json",
+    "agent_case/quality_verification.json",
+    "agent_case/quality_review.md"
+  ],
+  "actions": [
+    {
+      "action": "read",
+      "paths": [
+        "AGENTS.md",
+        "agent_case/customer_request.json",
+        "agent_case/research_plan.md",
+        "agent_case/research_plan.json",
+        "agent_case/computed_metrics.json",
+        "agent_case/quality_verification.json",
+        "agent_case/quality_review.md"
+      ],
+      "method": "cat and Python file reads"
+    },
+    {
+      "action": "validate_sha256",
+      "observed_sha256": {
+        "AGENTS.md": "aed8ae3f6913c03c55ba78acf424f605aea1bf063f76c5b577afeb535abbc6b9",
+        "agent_case/customer_request.json": "d7b1ed1f760e18bdfc517a5719cbd35436a99b0040d3385b1c1933b693112973",
+        "agent_case/research_plan.md": "42290b76375b6249a893aeaa4abd55876101f8ed60ad68850434e44f62115be1",
+        "agent_case/research_plan.json": "b9dafbbd92fd9d5ddae2d4cbf2c08118e773fab6ddca202911a417ba85d02557",
+        "agent_case/computed_metrics.json": "c30a76033c50066ada312ec7cf8dbb5a45c4303b64c45a07c86ad67b8c6f30cc",
+        "agent_case/quality_verification.json": "8cd5c02e618506c550aecc24097fe42627cca291221abe8e90f3f5c7057ea758",
+        "agent_case/quality_review.md": "c350cb9f3cdfb16de3470c274f98106e01bb1d9a4e59f07b4331aead44d93bbc"
+      },
+      "expected_matches": [
+        "agent_case/research_plan.json",
+        "agent_case/computed_metrics.json",
+        "agent_case/quality_verification.json"
+      ]
+    },
+    {
+      "action": "validate_receipt",
+      "status": "PASS",
+      "metrics_identity_matches": true,
+      "owner_pending_matches": true
+    },
+    {
+      "action": "write",
+      "paths": [
+        "agent_case/client_report.md",
+        "agent_case/report_delivery.json"
+      ]
+    },
+    {
+      "action": "validate_outputs",
+      "paths": [
+        "agent_case/client_report.md",
+        "agent_case/report_delivery.json"
+      ],
+      "checks": [
+        "files exist",
+        "delivery JSON parses",
+        "report preserves pending owner acceptance"
+      ],
+      "result": "PASS"
+    },
+    {
+      "action": "handoff_received",
+      "from": "主协调Agent",
+      "evidence": "任务消息提供质量receipt、指标与方案SHA，均已核对实际文件"
+    },
+    {
+      "action": "write_activity",
+      "path": "agent_case/report_activity.json"
+    }
+  ],
+  "handoff_ready": {
+    "to": "主协调Agent",
+    "paths": [
+      "agent_case/client_report.md",
+      "agent_case/report_delivery.json",
+      "agent_case/report_activity.json"
+    ],
+    "owner_acceptance": "PENDING_OWNER_REVIEW"
+  },
+  "logging_policy": "仅记录实际本地动作；无虚构时间或模型API日志"
+}

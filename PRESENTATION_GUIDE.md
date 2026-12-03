@@ -16,8 +16,13 @@ TSIC-L10 Research Studio 为量化研究团队提供因子研究服务。客户�
 
 案例围绕库存耗竭机制，比较 OC67、OC113、OC129、OC159。五日筛选发现 OC159 与 OC129 信息高度重复，负责人选择 OC129 进入 39 日评价。该评价完成 312/312 分片、39/39 日并有独立复算记录。评价窗口已被接触，结果用于流程复现。
 
-运行 `python3 src/course_acceptance.py`，查看 examples/SYNTHETIC_39D_FACTOR_REPORT.md 和 examples/course_acceptance.json。说明报告里的数据与批准是合成情景；本地演示不启动模型团队。展示跨进程接续，以及错误统计被拒绝的验收记录。
+运行 `python3 src/course_acceptance.py`，查看 examples/SYNTHETIC_39D_FACTOR_REPORT.md 和 examples/course_acceptance.json。说明报告里的数据与批准是合成情景；本地复算不启动模型团队；实际团队协作的岗位交接另见 agent_case/。展示跨进程接续，以及错误统计被拒绝的验收记录。
 
 ## 经营责任与适用范围（约 30 秒）
 
 客户负责人保留关键研究与资源决策。公司按统一输入、审批和检查点管理重复服务，出现异常先停止推进再处理。产品提供研究证据，不承诺交易收益；真实行情和私有统计不在公开包内。
+
+
+## 实际团队交付展示
+
+打开 agent_case/customer_request.json、research_plan.md、quality_review.md 和 client_report.md，依次说明客户问题、事前规则、独立复核与业务建议。三个子 Agent 实际执行的调度与交接记录在 team_execution.json；这与本地离线复算是两类证据。最终报告提交负责人审阅，不把程序 PASS 当作客户已经验收。

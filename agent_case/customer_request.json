@@ -1,0 +1,26 @@
+{
+  "case_id": "SYNTHETIC_CLIENT_REVIEW",
+  "synthetic_only": true,
+  "customer": "量化研究负责人（课堂合成情景）",
+  "request": "判断给定盘口压力候选是否重复两项合成参照，并交付继续研究或停止作为独立候选投入的建议。",
+  "source_file": "examples/synthetic_product_input.json",
+  "source_sha256": "2be830e4444016cfee762bdc37da37d406af9f6c33ae750a68c1ca7c1915c0af",
+  "reference_rules": {
+    "SYN_LINEAR_REFERENCE": "factor * 2 + 0.01",
+    "SYN_SYMMETRIC_REFERENCE": [
+      1.0,
+      0.0,
+      -2.0,
+      0.0,
+      1.0
+    ]
+  },
+  "allowed_scope": "读取公开合成文件、实际子 Agent 协作、本地计算与报告；不接公司系统、不新增真实评价、不付费调用。",
+  "owner_authorization": {
+    "source": "本聊天用户指令",
+    "verbatim": "直接开跑",
+    "meaning": "授权执行上述合成协作演示；不等同于研究结论或最终报告验收。"
+  },
+  "owner_acceptance": "PENDING_OWNER_REVIEW",
+  "calculation": "Pearson IC; dedup on pooled common finite samples; threshold fixed by research plan before evaluation"
+}

@@ -1,0 +1,46 @@
+{
+  "role": "研究分析 Agent",
+  "actual_reads": [
+    "AGENTS.md",
+    "agent_case/customer_request.json",
+    "examples/synthetic_product_input.json"
+  ],
+  "actual_outputs": [
+    "agent_case/research_plan.md",
+    "agent_case/research_plan.json",
+    "agent_case/research_activity.json"
+  ],
+  "tool_actions": [
+    {
+      "tool": "exec_command",
+      "action": "pwd确认指定目录"
+    },
+    {
+      "tool": "exec_command",
+      "action": "cat读取AGENTS.md及customer_request.json"
+    },
+    {
+      "tool": "exec_command",
+      "action": "cat读取指定合成输入"
+    },
+    {
+      "tool": "exec_command",
+      "action": "shasum -a 256核验输入；locale警告后成功返回匹配SHA"
+    },
+    {
+      "tool": "exec_command",
+      "action": "python3写入三个指定交付文件；未计算统计量"
+    },
+    {
+      "tool": "exec_command",
+      "action": "shasum -a 256获取三个交付文件哈希，用于交接"
+    }
+  ],
+  "handoff_to": [
+    "主协调 Agent",
+    "质量复核 Agent（经主协调交接）"
+  ],
+  "statistics_run": false,
+  "result_files_read": false,
+  "scope": "仅本地合成研究方案；不访问公司系统、不编造审批或时间/模型API日志"
+}

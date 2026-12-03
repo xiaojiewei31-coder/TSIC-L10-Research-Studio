@@ -1,0 +1,77 @@
+{
+  "runtime": "Codex collaboration sub-agents",
+  "execution_mode": "由主协调 Agent 通过实际 spawn_agent 与交接调度；不使用本地伪造 LLM 响应。",
+  "agents": [
+    {
+      "task_name": "/root/research_analyst",
+      "role": "研究分析",
+      "state": "COMPLETED"
+    },
+    {
+      "task_name": "/root/quality_reviewer",
+      "role": "独立质量复核",
+      "state": "COMPLETED"
+    },
+    {
+      "task_name": "/root/client_reporter",
+      "role": "报告交付",
+      "state": "COMPLETED"
+    }
+  ],
+  "events": [
+    {
+      "at_utc": "2026-12-03T10:31:10.188889+00:00",
+      "event": "customer_scope_recorded",
+      "artifact": "agent_case/customer_request.json"
+    },
+    {
+      "at_utc": "2026-12-03T10:31:10.189187+00:00",
+      "event": "actual_agent_spawned",
+      "task_name": "/root/research_analyst",
+      "handoff": "研究方案完成后交独立复核"
+    },
+    {
+      "at_utc": "2026-12-03T10:34:48.206449+00:00",
+      "event": "research_handoff_received",
+      "task_name": "/root/research_analyst",
+      "plan_sha256": "b9dafbbd92fd9d5ddae2d4cbf2c08118e773fab6ddca202911a417ba85d02557"
+    },
+    {
+      "at_utc": "2026-12-03T10:35:12.456609+00:00",
+      "event": "actual_agent_spawned",
+      "task_name": "/root/quality_reviewer",
+      "inputs": [
+        "research_plan.json",
+        "computed_metrics.json"
+      ],
+      "handoff": "独立复算通过后交报告岗位"
+    },
+    {
+      "at_utc": "2026-12-03T10:39:23.468096+00:00",
+      "event": "quality_handoff_received",
+      "task_name": "/root/quality_reviewer",
+      "quality_sha256": "8cd5c02e618506c550aecc24097fe42627cca291221abe8e90f3f5c7057ea758",
+      "status": "PASS"
+    },
+    {
+      "at_utc": "2026-12-03T10:39:23.468490+00:00",
+      "event": "actual_agent_spawned",
+      "task_name": "/root/client_reporter",
+      "inputs": [
+        "research_plan.json",
+        "computed_metrics.json",
+        "quality_verification.json"
+      ],
+      "handoff": "客户报告交主协调核对后提交负责人审阅"
+    },
+    {
+      "at_utc": "2026-12-03T10:44:45.369988+00:00",
+      "event": "report_handoff_received",
+      "task_name": "/root/client_reporter",
+      "client_report_sha256": "250cc6bee6f444ddf6e8249460f87a9e7491bb330b2a3ecae1c80a1499098c49",
+      "report_delivery_sha256": "763950b222a6f419f8d060830c97d8ed1183c3e059d9b6d385e59eb53dcf50ea"
+    }
+  ],
+  "owner_acceptance": "PENDING_OWNER_REVIEW",
+  "status": "DELIVERED_PENDING_OWNER_REVIEW"
+}

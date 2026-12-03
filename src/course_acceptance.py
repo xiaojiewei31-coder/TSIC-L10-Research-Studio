@@ -21,7 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def run():
     records = []
     for args in [['-m', 'unittest', 'discover', '-s', 'tests', '-v'],
-                 ['src/demo.py'], ['src/product_demo.py'], ['src/closed_loop_demo.py']]:
+                 ['src/demo.py'], ['src/product_demo.py'], ['src/closed_loop_demo.py'],
+                 ['src/agent_case_compute.py'], ['src/verify_agent_case.py'],
+                 ['src/verify_agent_delivery.py']]:
         p = subprocess.run([sys.executable, *args], cwd=ROOT, text=True,
                            capture_output=True, timeout=60)
         records.append({'command': 'python3 ' + ' '.join(args), 'exit_code': p.returncode,
