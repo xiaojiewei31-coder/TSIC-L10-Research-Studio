@@ -1,0 +1,21 @@
+{
+  "status": "VISUAL_REVIEW_PASS",
+  "pdf_sha256": "f2ed99863c468bf971201530779e4fa409cb553f22ac5e7a74f1d36e29222625",
+  "pages": 1,
+  "review_method": "LaTeX output rendered with pdftoppm and visually inspected by primary Agent",
+  "checks": [
+    "Chinese glyphs readable",
+    "title and decision visible",
+    "tables fit page",
+    "no clipping or overlap",
+    "footer and page number visible",
+    "all original report paragraphs found in extracted PDF text"
+  ],
+  "source_paragraphs_preserved": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

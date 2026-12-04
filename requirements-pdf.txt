@@ -1,0 +1,2 @@
+# Optional PDF delivery feature. XeLaTeX + ctex/Fandol are installed separately.
+pypdf>=5,<7

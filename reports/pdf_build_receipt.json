@@ -1,0 +1,37 @@
+{
+  "status": "PDF_CONTENT_CHECK_PASS",
+  "compiler": "XeLaTeX",
+  "pages": 1,
+  "source_sha256": {
+    "agent_case/client_report.md": "250cc6bee6f444ddf6e8249460f87a9e7491bb330b2a3ecae1c80a1499098c49",
+    "agent_case/computed_metrics.json": "c30a76033c50066ada312ec7cf8dbb5a45c4303b64c45a07c86ad67b8c6f30cc",
+    "agent_case/quality_verification.json": "8cd5c02e618506c550aecc24097fe42627cca291221abe8e90f3f5c7057ea758",
+    "agent_case/report_delivery.json": "763950b222a6f419f8d060830c97d8ed1183c3e059d9b6d385e59eb53dcf50ea",
+    "agent_case/customer_request.json": "d7b1ed1f760e18bdfc517a5719cbd35436a99b0040d3385b1c1933b693112973",
+    "agent_case/research_plan.json": "b9dafbbd92fd9d5ddae2d4cbf2c08118e773fab6ddca202911a417ba85d02557",
+    "examples/synthetic_product_input.json": "2be830e4444016cfee762bdc37da37d406af9f6c33ae750a68c1ca7c1915c0af",
+    "reports/client_report_template.tex": "ada2470273ebe7de5520783b6f10427c19c91a23f7f0dd8d85962dd70bb2e2b9"
+  },
+  "tex_sha256": "b1816c900542972c66c03ab15f836534cd1027a0a50f725554996c61689b5764",
+  "pdf_sha256": "f2ed99863c468bf971201530779e4fa409cb553f22ac5e7a74f1d36e29222625",
+  "output": "output/pdf/client_report.pdf",
+  "required_tokens_checked": [
+    "0.987893",
+    "1.0000",
+    "0.0000",
+    "0.90",
+    "合成",
+    "待负责人审阅",
+    "PENDING_OWNER_REVIEW",
+    "0.997523",
+    "0.989576",
+    "0.980972",
+    "0.984123",
+    "0.987267"
+  ],
+  "overfull_boxes": 0,
+  "missing_characters": 0,
+  "embedded_chinese_unicode_maps": 3,
+  "owner_acceptance": "PENDING_OWNER_REVIEW",
+  "visual_review": "Separate page rendering and human/agent inspection required; not inferred from compilation."
+}

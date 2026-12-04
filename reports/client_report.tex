@@ -1,0 +1,82 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[top=18mm,bottom=18mm,left=19mm,right=19mm]{geometry}
+\usepackage{xcolor,tabularx,booktabs,fancyhdr,hyperref}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{176E73}
+\definecolor{muted}{HTML}{5B6975}
+\definecolor{pale}{HTML}{EEF4F6}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={盘口压力候选研究交付报告},pdfauthor={TSIC-L10 Research Studio}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\fancyfoot[L]{\scriptsize\color{muted}TSIC-L10 Research Studio\quad /\quad 客户研究服务}
+\fancyfoot[R]{\scriptsize\color{muted}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.2}
+\newcommand{\labelhead}[1]{\par\vspace{8pt}{\sffamily\bfseries\color{navy}#1}\par\vspace{1pt}}
+\begin{document}
+{\sffamily\bfseries\color{navy}\large TSIC-L10}\hfill{\small\color{muted}RESEARCH SERVICES / 合成情景}
+\vspace{3pt}\par{\color{teal}\rule{\linewidth}{1pt}}
+\vspace{7pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{29}\selectfont 盘口压力候选研究交付报告}\par
+{\small\color{muted}客户：量化研究负责人\hfill 评价范围：五日合成样本\hfill 状态：待负责人审阅}\par
+\vspace{5pt}
+\begingroup\setlength{\fboxsep}{10pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}\bfseries 交付建议\par\normalfont 建议停止将该候选作为新增独立候选继续投入，可保留作流程演示或重复正对照。本结论仅适用于客户指定的两项合成参照。}}
+\endgroup\par
+\vspace{9pt}\par
+\begin{minipage}[t]{0.60\linewidth}
+\vspace{0pt}
+\labelhead{评价范围与结论}
+按冻结方案，以五日原位置对齐的25个共同有限观测跨日合并（pooled），计算普通Pearson相关。候选与线性参照SYN\_\allowbreak{}LINEAR\_\allowbreak{}REFERENCE的相关为1.0，触发绝对相关≥0.90的重复门槛。该参照由factor×2＋0.01构造，是人为重复正对照，不能称为真实已有alpha。另一参照SYN\_\allowbreak{}SYMMETRIC\_\allowbreak{}REFERENCE的相关为0.0，仅说明本批合成样本下的线性相关结果，不能证明真实独立性。
+\labelhead{适用边界}
+每日均有5个有效观测，五日Mean Pearson IC约0.987893，仅作合成技术描述，不构成市场预测能力或投资效果证据。输入只有预计算factor及s10，不足以验证盘口原公式、as-of、标签时间边界或真实市场能力。
+\labelhead{交付与验收}
+研究分析、程序计算、独立质量复核三组角色已通过持久文件实际交接：方案固定范围与门槛，计算程序产出指标，质量程序独立复算并给出PASS；交付岗位核对来源哈希后引用结果，未重算统计。PASS仅代表合成计算与方案一致。样本未扩展为39日，演示批准不代表客户批准。
+
+客户最终验收仍为PENDING\_\allowbreak{}OWNER\_\allowbreak{}REVIEW。请研究负责人审阅结论及适用边界，确认最终验收。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\raggedright
+\vspace{0pt}
+\labelhead{关键数据}
+{\fontsize{25}{30}\selectfont\bfseries\color{teal}0.987893}\par
+{\small\color{muted}五日 Mean Pearson IC\par 仅作合成技术描述}
+\vspace{5pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+\textbf{共同样本相关} & \textbf{Pearson}\\
+\midrule
+线性重复参照 & 1.0000\\
+对称形态参照 & 0.0000\\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}{\color{muted}跨日合并样本：25\par 去重线：$|\rho|\geq 0.90$}
+\vspace{10pt}\par
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{合成日} & \textbf{IC} & \textbf{样本}\\
+\midrule
+01 & 0.997523 & 5\\
+02 & 0.989576 & 5\\
+03 & 0.980972 & 5\\
+04 & 0.984123 & 5\\
+05 & 0.987267 & 5\\
+\bottomrule
+\end{tabularx}}
+\labelhead{质量复核}
+{\small 独立复算：通过\par
+输入、方案与结果身份已核对。数值通过仅表示与方案一致，不代表客户已验收。}
+\end{minipage}
+\vfill
+{\color{teal}\rule{\linewidth}{0.5pt}}
+{\scriptsize\color{muted}
+\textbf{来源与核验}\quad 客户报告、计算指标及独立复核收据均来自项目内的 \texttt{agent\_case/}。\par
+报告 250cc6bee6f4\quad 指标 c30a76033c50\quad 复核 8cd5c02e6185\par
+\textbf{工具使用}\quad Agent 完成研究与交付，Python 计算和复核，LaTeX 编排 PDF；报告数字来自已核验产物。\par
+\textbf{使用范围}\quad 输入为合成情景，不涉及公司系统或真实市场数据；不能据此推断投资效果。
+}
+\end{document}

@@ -55,6 +55,17 @@ python3 src/closed_loop_demo.py
 
 三个入口分别展示执行控制、五日研究档案，以及筛选、模拟审批、39 日合成评价和报告交付。产品报告为 `examples/SYNTHETIC_FACTOR_DOSSIER.md` 和 `examples/SYNTHETIC_39D_FACTOR_REPORT.md`。SYNTHETIC 表示合成演示；其中批准收据仅用于演示。
 
+## PDF 客户报告
+
+客户报告可导出为一页 PDF，正文和数字来自已核验交付物。安装 XeLaTeX 及可选依赖后运行：
+
+```sh
+python3 -m pip install -r requirements-pdf.txt
+python3 src/build_client_pdf.py
+```
+
+报告为 `output/pdf/client_report.pdf`；支持通过 `--plugin-script` 调用 LaTeX 插件编译。依赖、课件依据和检查流程见 `reports/README.md`。
+
 ## 文件导航
 
 | 文件 | 内容 |
@@ -64,6 +75,7 @@ python3 src/closed_loop_demo.py
 | TEAM_WORKFLOW.md | 团队分工、带注释流程图、工具及权限 |
 | CASE_STUDY.md | 研究案例与客户决策 |
 | agent_case/ | 实际 Agent 协作的客户任务、岗位交接、计算复核及报告记录 |
+| reports/、output/pdf/client_report.pdf | LaTeX 模板、可重复生成入口、PDF 客户报告与检查记录 |
 | SOP.md、RESEARCH_CONTRACT.md | 研究规范与执行条件 |
 | FIVE_DAY_ACCEPTANCE.md、OC129_39D_ACCEPTANCE.md | 筛选与评价的验收摘要 |
 | REAL_39D_STATUS.md | 运行异常及恢复记录 |

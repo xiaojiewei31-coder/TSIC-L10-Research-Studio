@@ -26,3 +26,8 @@ TSIC-L10 Research Studio 为量化研究团队提供因子研究服务。客户�
 ## 实际团队交付展示
 
 打开 agent_case/customer_request.json、research_plan.md、quality_review.md 和 client_report.md，依次说明客户问题、事前规则、独立复核与业务建议。三个子 Agent 实际执行的调度与交接记录在 team_execution.json；这与本地离线复算是两类证据。最终报告提交负责人审阅，不把程序 PASS 当作客户已经验收。
+
+
+## PDF 交付演示
+
+展示 output/pdf/client_report.pdf：建议置顶，关键数据与解释分栏，页脚标明来源、工具使用和合成范围。运行 src/build_client_pdf.py 可从已核验正文和数字重新生成；依赖及 LaTeX 插件调用方式见 reports/README.md。
